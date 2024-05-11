@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "GO83kG3P18bG4iUqC9tDyTy6GhBSuGz1MY+gFnLTAYQHZlvIaIBIpBFjcw7Qqat/0WjmVQKGg6fikCle0qNQvQ==",
+  "dgSpecHash": "eLuel+KMJ8eLbrIzyLRq1V2FOgYyEbVT0VOBDotpYTyYcKJaMDRfiL9UzFp7Mlke3RI4DY0cus2bjtemc/WJtQ==",
   "success": true,
-  "projectFilePath": "C:\\Users\\ccsmu\\source\\repos\\XRayProject\\XRayProject\\XRayProject.csproj",
+  "projectFilePath": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ccsmu\\.nuget\\packages\\emgu.cv\\4.9.0.5494\\emgu.cv.4.9.0.5494.nupkg.sha512",
     "C:\\Users\\ccsmu\\.nuget\\packages\\emgu.cv.runtime.windows\\4.9.0.5494\\emgu.cv.runtime.windows.4.9.0.5494.nupkg.sha512",

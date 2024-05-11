@@ -45,7 +45,6 @@
             // TopBar
             // 
             this.TopBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(24)))), ((int)(((byte)(29)))));
-            this.TopBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TopBar.Controls.Add(this.DrawerButton);
             this.TopBar.Controls.Add(this.metroControlBox1);
             this.TopBar.Controls.Add(this.label1);
@@ -54,6 +53,7 @@
             this.TopBar.Name = "TopBar";
             this.TopBar.Size = new System.Drawing.Size(854, 43);
             this.TopBar.TabIndex = 0;
+            this.TopBar.Paint += new System.Windows.Forms.PaintEventHandler(this.TopBar_Paint);
             this.TopBar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopBar_MouseDown);
             this.TopBar.MouseMove += new System.Windows.Forms.MouseEventHandler(this.TopBar_MouseMove);
             // 
@@ -77,7 +77,7 @@
             this.metroControlBox1.DefaultLocation = ReaLTaiizor.Enum.Metro.LocationType.Normal;
             this.metroControlBox1.DisabledForeColor = System.Drawing.Color.DimGray;
             this.metroControlBox1.IsDerivedStyle = true;
-            this.metroControlBox1.Location = new System.Drawing.Point(752, 9);
+            this.metroControlBox1.Location = new System.Drawing.Point(754, 5);
             this.metroControlBox1.MaximizeBox = true;
             this.metroControlBox1.MaximizeHoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
             this.metroControlBox1.MaximizeHoverForeColor = System.Drawing.Color.Gray;
@@ -101,11 +101,11 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft YaHei", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(353, 9);
+            this.label1.Location = new System.Drawing.Point(354, 6);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(111, 28);
+            this.label1.Size = new System.Drawing.Size(120, 28);
             this.label1.TabIndex = 1;
-            this.label1.Text = "XRayCast";
+            this.label1.Text = "XRay-Cast";
             // 
             // Drawer
             // 

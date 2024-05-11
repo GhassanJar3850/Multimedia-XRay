@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ccsmu\\source\\repos\\XRayProject\\XRayProject\\XRayProject.csproj": {}
+    "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ccsmu\\source\\repos\\XRayProject\\XRayProject\\XRayProject.csproj": {
+    "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ccsmu\\source\\repos\\XRayProject\\XRayProject\\XRayProject.csproj",
+        "projectUniqueName": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
         "projectName": "XRayProject",
-        "projectPath": "C:\\Users\\ccsmu\\source\\repos\\XRayProject\\XRayProject\\XRayProject.csproj",
+        "projectPath": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
         "packagesPath": "C:\\Users\\ccsmu\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ccsmu\\source\\repos\\XRayProject\\XRayProject\\obj\\",
+        "outputPath": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ccsmu\\AppData\\Roaming\\NuGet\\NuGet.Config",

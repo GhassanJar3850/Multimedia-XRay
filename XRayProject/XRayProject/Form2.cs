@@ -186,5 +186,9 @@
                 }
             }
         }
+
+        private void TopBar_Paint(object sender, PaintEventArgs e) {
+
+        }
     }
 }
