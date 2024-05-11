@@ -52,6 +52,10 @@
               "target": "Package",
               "version": "[2.2.1, )"
             },
+            "ReaLTaiizor": {
+              "target": "Package",
+              "version": "[3.8.0.5, )"
+            },
             "System.Drawing.Common": {
               "target": "Package",
               "version": "[8.0.4, )"
