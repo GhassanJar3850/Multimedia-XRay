@@ -12,12 +12,13 @@ namespace XRayProject {
         #endregion
 
         #region Main Definitions
-        
-        private Rectangle selectedRegion;
+        private List<Rectangle> selectedRegions = new List<Rectangle>();
+        private List<Rectangle> deletedSelectedRegions = new List<Rectangle>();
         private Point startPoint = new Point(0, 0);
         private bool isMouseDown = false;
         private int currentColorMapIndex = 0;
         private int IndicesOffset = 0;
+        private int currentRectangleIndex = -1;
         #endregion
 
         #region Color Maps
@@ -161,16 +162,17 @@ namespace XRayProject {
                 pictureBox.Image = Image.FromFile(imagePath);
             }
         }
-
         private void SavingButton_Click(object sender, EventArgs e) {
-            if (pictureBox.Image != null && selectedRegion != Rectangle.Empty) {
+            if (pictureBox.Image != null && selectedRegions.Count != 0) {
                 Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
 
                 pictureBox.DrawToBitmap(bitmap, new Rectangle(0, 0, pictureBox.Width, pictureBox.Height));
 
                 using (Graphics g = Graphics.FromImage(bitmap)) {
-                    using (Pen pen = new Pen(Color.Yellow, 2)) {
-                        g.DrawRectangle(pen, selectedRegion);
+                    for (int i = 0; i < selectedRegions.Count; i++) {
+                        using (Pen pen = new Pen(Color.Yellow, 2)) {
+                            g.DrawRectangle(pen, selectedRegions[i]);
+                        }
                     }
                 }
 
@@ -184,7 +186,10 @@ namespace XRayProject {
                 }
             }
         }
-
+        private void ColorMapComboBox_SelectedIndexChanged(object sender, EventArgs e) {
+            currentColorMapIndex = ColorMapComboBox.SelectedIndex;
+            pictureBox.Invalidate();
+        }
         private void InvertColorsButton_CheckedChanged(object sender, EventArgs e) {
             if (InvertColorsButton.Checked) {
                 IndicesOffset = 2;
@@ -192,17 +197,34 @@ namespace XRayProject {
             else {
                 IndicesOffset = 0;
             }
-        }
+            pictureBox.Invalidate();
 
-        private void ColorMapComboBox_SelectedIndexChanged(object sender, EventArgs e) {
-            currentColorMapIndex = ColorMapComboBox.SelectedIndex;
+        }
+        private void UndoButton_Click(object sender, EventArgs e) {
+            if (selectedRegions.Count != 0) {
+                deletedSelectedRegions.Add(selectedRegions[selectedRegions.Count - 1]);
+                selectedRegions.RemoveAt(selectedRegions.Count - 1);
+                currentRectangleIndex--;
+                pictureBox.Invalidate();
+            }
+        }
+        private void RedoButton_Click(object sender, EventArgs e) {
+            if (deletedSelectedRegions.Count != 0) {
+                selectedRegions.Add(deletedSelectedRegions[deletedSelectedRegions.Count - 1]);
+                deletedSelectedRegions.RemoveAt(deletedSelectedRegions.Count - 1);
+                currentRectangleIndex++;
+                pictureBox.Invalidate();
+            }
         }
         #endregion
 
         #region Drawing Implementation
         private void pictureBox_MouseDown(object sender, MouseEventArgs e) {
+            deletedSelectedRegions.Clear();
+            currentRectangleIndex++;
             isMouseDown = true;
             startPoint = e.Location;
+            selectedRegions.Add(new Rectangle());
         }
 
         private void pictureBox_MouseUp(object sender, MouseEventArgs e) {
@@ -215,52 +237,54 @@ namespace XRayProject {
                 int height = Math.Abs(e.Location.Y - startPoint.Y);
                 int x = Math.Min(startPoint.X, e.Location.X);
                 int y = Math.Min(startPoint.Y, e.Location.Y);
-                selectedRegion = new Rectangle(x, y, width, height);
+                selectedRegions[currentRectangleIndex] = new Rectangle(x, y, width, height);
                 pictureBox.Invalidate();
             }
         }
 
         private void pictureBox_Paint(object sender, PaintEventArgs e) {
-            if (selectedRegion != Rectangle.Empty && pictureBox.Image != null) {
-                using (Pen pen = new Pen(Color.Black, 2)) {
-                    e.Graphics.DrawRectangle(pen, selectedRegion);
-                }
+            if (selectedRegions.Count != 0 && pictureBox.Image != null) {
+                for (int i = 0; i < selectedRegions.Count; i++) {
+                    using (Pen pen = new Pen(Color.Black, 2)) {
+                        e.Graphics.DrawRectangle(pen, selectedRegions[i]);
+                    }
 
-                Bitmap bitmap = (Bitmap)pictureBox.Image;
+                    Bitmap bitmap = (Bitmap)pictureBox.Image;
 
-                // Calculate the scaling factors
-                float scaleX = (float)bitmap.Width / pictureBox.ClientSize.Width;
-                float scaleY = (float)bitmap.Height / pictureBox.ClientSize.Height;
+                    // Calculate the scaling factors
+                    float scaleX = (float)bitmap.Width / pictureBox.ClientSize.Width;
+                    float scaleY = (float)bitmap.Height / pictureBox.ClientSize.Height;
 
-                // Calculate the average brightness of the selected area
-                float averageBrightness = 0f;
-                int pixelCount = 0;
-                for (int y = selectedRegion.Y; y < selectedRegion.Y + selectedRegion.Height; y++) {
-                    for (int x = selectedRegion.X; x < selectedRegion.X + selectedRegion.Width; x++) {
-                        // Calculate the corresponding pixel position in the image
-                        int imageX = (int)(x * scaleX);
-                        int imageY = (int)(y * scaleY);
-                        if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
-                            Color currentColor = bitmap.GetPixel(imageX, imageY);
-                            averageBrightness += currentColor.GetBrightness();
-                            pixelCount++;
+                    // Calculate the average brightness of the selected area
+                    float averageBrightness = 0f;
+                    int pixelCount = 0;
+                    for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
+                        for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
+                            // Calculate the corresponding pixel position in the image
+                            int imageX = (int)(x * scaleX);
+                            int imageY = (int)(y * scaleY);
+                            if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
+                                Color currentColor = bitmap.GetPixel(imageX, imageY);
+                                averageBrightness += currentColor.GetBrightness();
+                                pixelCount++;
+                            }
                         }
                     }
-                }
-                averageBrightness /= pixelCount;
+                    averageBrightness /= pixelCount;
 
-                // Map colors based on average brightness using interpolation
-                for (int y = selectedRegion.Y; y < selectedRegion.Y + selectedRegion.Height; y++) {
-                    for (int x = selectedRegion.X; x < selectedRegion.X + selectedRegion.Width; x++) {
-                        // Calculate the corresponding pixel position in the image
-                        int imageX = (int)(x * scaleX);
-                        int imageY = (int)(y * scaleY);
-                        if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
-                            Color currentColor = bitmap.GetPixel(imageX, imageY);
-                            Color mappedColor = MapColor(currentColor.GetBrightness(), averageBrightness);
-                            Brush brush = new SolidBrush(mappedColor);
-                            e.Graphics.FillRectangle(brush, x, y, 1, 1);
-                            brush.Dispose();
+                    // Map colors based on average brightness using interpolation
+                    for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
+                        for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
+                            // Calculate the corresponding pixel position in the image
+                            int imageX = (int)(x * scaleX);
+                            int imageY = (int)(y * scaleY);
+                            if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
+                                Color currentColor = bitmap.GetPixel(imageX, imageY);
+                                Color mappedColor = MapColor(currentColor.GetBrightness(), averageBrightness);
+                                Brush brush = new SolidBrush(mappedColor);
+                                e.Graphics.FillRectangle(brush, x, y, 1, 1);
+                                brush.Dispose();
+                            }
                         }
                     }
                 }
@@ -314,6 +338,5 @@ namespace XRayProject {
             return Color.FromArgb(red, green, blue);
         }
         #endregion
-
     }
 }

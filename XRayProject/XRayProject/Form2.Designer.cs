@@ -38,6 +38,8 @@
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.PicturePanel = new System.Windows.Forms.Panel();
             this.ControlsGroup = new System.Windows.Forms.GroupBox();
+            this.UndoButton = new System.Windows.Forms.PictureBox();
+            this.RedoButton = new System.Windows.Forms.PictureBox();
             this.ColorMapTitle = new System.Windows.Forms.Label();
             this.ColorMapComboBox = new System.Windows.Forms.ComboBox();
             this.CMThreshold = new System.Windows.Forms.NumericUpDown();
@@ -54,6 +56,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.PicturePanel.SuspendLayout();
             this.ControlsGroup.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.UndoButton)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.RedoButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.CMThreshold)).BeginInit();
             this.MainScreenPanel.SuspendLayout();
             this.SuspendLayout();
@@ -246,6 +250,8 @@
             // ControlsGroup
             // 
             this.ControlsGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.ControlsGroup.Controls.Add(this.UndoButton);
+            this.ControlsGroup.Controls.Add(this.RedoButton);
             this.ControlsGroup.Controls.Add(this.ColorMapTitle);
             this.ControlsGroup.Controls.Add(this.ColorMapComboBox);
             this.ControlsGroup.Controls.Add(this.CMThreshold);
@@ -253,12 +259,34 @@
             this.ControlsGroup.Controls.Add(this.InvertColorsButton);
             this.ControlsGroup.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ControlsGroup.ForeColor = System.Drawing.Color.White;
-            this.ControlsGroup.Location = new System.Drawing.Point(613, 209);
+            this.ControlsGroup.Location = new System.Drawing.Point(603, 28);
             this.ControlsGroup.Name = "ControlsGroup";
-            this.ControlsGroup.Size = new System.Drawing.Size(169, 125);
+            this.ControlsGroup.Size = new System.Drawing.Size(169, 169);
             this.ControlsGroup.TabIndex = 7;
             this.ControlsGroup.TabStop = false;
             this.ControlsGroup.Text = "Options";
+            // 
+            // UndoButton
+            // 
+            this.UndoButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.UndoButton.Image = global::XRayProject.Properties.Resources.undo;
+            this.UndoButton.Location = new System.Drawing.Point(43, 130);
+            this.UndoButton.Name = "UndoButton";
+            this.UndoButton.Size = new System.Drawing.Size(32, 32);
+            this.UndoButton.TabIndex = 11;
+            this.UndoButton.TabStop = false;
+            this.UndoButton.Click += new System.EventHandler(this.UndoButton_Click);
+            // 
+            // RedoButton
+            // 
+            this.RedoButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.RedoButton.Image = global::XRayProject.Properties.Resources.redo;
+            this.RedoButton.Location = new System.Drawing.Point(97, 130);
+            this.RedoButton.Name = "RedoButton";
+            this.RedoButton.Size = new System.Drawing.Size(32, 32);
+            this.RedoButton.TabIndex = 12;
+            this.RedoButton.TabStop = false;
+            this.RedoButton.Click += new System.EventHandler(this.RedoButton_Click);
             // 
             // ColorMapTitle
             // 
@@ -284,17 +312,18 @@
             "CMY",
             "OTP",
             "other"});
-            this.ColorMapComboBox.Location = new System.Drawing.Point(95, 21);
+            this.ColorMapComboBox.Location = new System.Drawing.Point(95, 20);
             this.ColorMapComboBox.Name = "ColorMapComboBox";
             this.ColorMapComboBox.Size = new System.Drawing.Size(53, 25);
             this.ColorMapComboBox.TabIndex = 6;
+            this.ColorMapComboBox.SelectedIndexChanged += new System.EventHandler(this.ColorMapComboBox_SelectedIndexChanged);
             // 
             // CMThreshold
             // 
             this.CMThreshold.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.CMThreshold.BackColor = System.Drawing.Color.White;
             this.CMThreshold.Font = new System.Drawing.Font("Microsoft YaHei", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CMThreshold.Location = new System.Drawing.Point(95, 54);
+            this.CMThreshold.Location = new System.Drawing.Point(95, 53);
             this.CMThreshold.Maximum = new decimal(new int[] {
             99,
             0,
@@ -330,6 +359,7 @@
             this.InvertColorsButton.Text = "Invert Colors";
             this.InvertColorsButton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.InvertColorsButton.UseVisualStyleBackColor = true;
+            this.InvertColorsButton.CheckedChanged += new System.EventHandler(this.InvertColorsButton_CheckedChanged);
             // 
             // drawerAnimationTimer
             // 
@@ -373,6 +403,8 @@
             this.PicturePanel.ResumeLayout(false);
             this.ControlsGroup.ResumeLayout(false);
             this.ControlsGroup.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.UndoButton)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.RedoButton)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.CMThreshold)).EndInit();
             this.MainScreenPanel.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -403,5 +435,7 @@
         private NumericUpDown CMThreshold;
         private Label ThresholdTitle;
         private CheckBox InvertColorsButton;
+        private PictureBox UndoButton;
+        private PictureBox RedoButton;
     }
 }
