@@ -37,14 +37,14 @@
             this.SavingButton = new System.Windows.Forms.Button();
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.PicturePanel = new System.Windows.Forms.Panel();
-            this.drawerAnimationTimer = new System.Windows.Forms.Timer(this.components);
-            this.ColorMapComboBox = new System.Windows.Forms.ComboBox();
-            this.InvertColorsButton = new System.Windows.Forms.CheckBox();
-            this.MainScreenPanel = new System.Windows.Forms.Panel();
-            this.ControlsPanel = new System.Windows.Forms.Panel();
+            this.ControlsGroup = new System.Windows.Forms.GroupBox();
             this.ColorMapTitle = new System.Windows.Forms.Label();
-            this.ThresholdTitle = new System.Windows.Forms.Label();
+            this.ColorMapComboBox = new System.Windows.Forms.ComboBox();
             this.CMThreshold = new System.Windows.Forms.NumericUpDown();
+            this.ThresholdTitle = new System.Windows.Forms.Label();
+            this.InvertColorsButton = new System.Windows.Forms.CheckBox();
+            this.drawerAnimationTimer = new System.Windows.Forms.Timer(this.components);
+            this.MainScreenPanel = new System.Windows.Forms.Panel();
             this.TopBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DrawerButton)).BeginInit();
             this.Drawer.SuspendLayout();
@@ -53,9 +53,9 @@
             this.Saving.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
             this.PicturePanel.SuspendLayout();
-            this.MainScreenPanel.SuspendLayout();
-            this.ControlsPanel.SuspendLayout();
+            this.ControlsGroup.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.CMThreshold)).BeginInit();
+            this.MainScreenPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // TopBar
@@ -132,7 +132,7 @@
             this.Drawer.Location = new System.Drawing.Point(0, 43);
             this.Drawer.Name = "Drawer";
             this.Drawer.Padding = new System.Windows.Forms.Padding(0, 1, 0, 0);
-            this.Drawer.Size = new System.Drawing.Size(224, 565);
+            this.Drawer.Size = new System.Drawing.Size(220, 565);
             this.Drawer.TabIndex = 1;
             // 
             // AddImagePanel
@@ -214,13 +214,14 @@
             // 
             // pictureBox
             // 
+            this.pictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox.Image = global::XRayProject.Properties.Resources.imagePlaceHolder;
             this.pictureBox.InitialImage = global::XRayProject.Properties.Resources.imagePlaceHolder;
-            this.pictureBox.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox.Location = new System.Drawing.Point(0, -1);
             this.pictureBox.Name = "pictureBox";
-            this.pictureBox.Size = new System.Drawing.Size(550, 550);
+            this.pictureBox.Size = new System.Drawing.Size(548, 548);
             this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox.TabIndex = 4;
             this.pictureBox.TabStop = false;
@@ -233,18 +234,42 @@
             // 
             // PicturePanel
             // 
-            this.PicturePanel.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.PicturePanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.PicturePanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.PicturePanel.BackColor = System.Drawing.Color.Transparent;
             this.PicturePanel.Controls.Add(this.pictureBox);
             this.PicturePanel.Location = new System.Drawing.Point(7, 6);
             this.PicturePanel.Name = "PicturePanel";
             this.PicturePanel.Size = new System.Drawing.Size(550, 550);
             this.PicturePanel.TabIndex = 5;
             // 
-            // drawerAnimationTimer
+            // ControlsGroup
             // 
-            this.drawerAnimationTimer.Interval = 10;
-            this.drawerAnimationTimer.Tick += new System.EventHandler(this.drawerAnimationTimer_Tick);
+            this.ControlsGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.ControlsGroup.Controls.Add(this.ColorMapTitle);
+            this.ControlsGroup.Controls.Add(this.ColorMapComboBox);
+            this.ControlsGroup.Controls.Add(this.CMThreshold);
+            this.ControlsGroup.Controls.Add(this.ThresholdTitle);
+            this.ControlsGroup.Controls.Add(this.InvertColorsButton);
+            this.ControlsGroup.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.ControlsGroup.ForeColor = System.Drawing.Color.White;
+            this.ControlsGroup.Location = new System.Drawing.Point(613, 209);
+            this.ControlsGroup.Name = "ControlsGroup";
+            this.ControlsGroup.Size = new System.Drawing.Size(169, 125);
+            this.ControlsGroup.TabIndex = 7;
+            this.ControlsGroup.TabStop = false;
+            this.ControlsGroup.Text = "Options";
+            // 
+            // ColorMapTitle
+            // 
+            this.ColorMapTitle.AutoSize = true;
+            this.ColorMapTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.ColorMapTitle.ForeColor = System.Drawing.Color.White;
+            this.ColorMapTitle.Location = new System.Drawing.Point(6, 24);
+            this.ColorMapTitle.Name = "ColorMapTitle";
+            this.ColorMapTitle.Size = new System.Drawing.Size(71, 17);
+            this.ColorMapTitle.TabIndex = 10;
+            this.ColorMapTitle.Text = "Color Map";
             // 
             // ColorMapComboBox
             // 
@@ -259,78 +284,17 @@
             "CMY",
             "OTP",
             "other"});
-            this.ColorMapComboBox.Location = new System.Drawing.Point(90, 7);
+            this.ColorMapComboBox.Location = new System.Drawing.Point(95, 21);
             this.ColorMapComboBox.Name = "ColorMapComboBox";
-            this.ColorMapComboBox.Size = new System.Drawing.Size(53, 23);
+            this.ColorMapComboBox.Size = new System.Drawing.Size(53, 25);
             this.ColorMapComboBox.TabIndex = 6;
-            this.ColorMapComboBox.SelectedIndexChanged += new System.EventHandler(this.ColorMapComboBox_SelectedIndexChanged);
-            // 
-            // InvertColorsButton
-            // 
-            this.InvertColorsButton.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.InvertColorsButton.AutoSize = true;
-            this.InvertColorsButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.InvertColorsButton.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
-            this.InvertColorsButton.ForeColor = System.Drawing.Color.White;
-            this.InvertColorsButton.Location = new System.Drawing.Point(3, 76);
-            this.InvertColorsButton.Name = "InvertColorsButton";
-            this.InvertColorsButton.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.InvertColorsButton.Size = new System.Drawing.Size(102, 21);
-            this.InvertColorsButton.TabIndex = 7;
-            this.InvertColorsButton.Text = "Invert Colors";
-            this.InvertColorsButton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.InvertColorsButton.UseVisualStyleBackColor = true;
-            this.InvertColorsButton.CheckedChanged += new System.EventHandler(this.InvertColorsButton_CheckedChanged);
-            // 
-            // MainScreenPanel
-            // 
-            this.MainScreenPanel.Controls.Add(this.ControlsPanel);
-            this.MainScreenPanel.Controls.Add(this.PicturePanel);
-            this.MainScreenPanel.Location = new System.Drawing.Point(223, 43);
-            this.MainScreenPanel.Name = "MainScreenPanel";
-            this.MainScreenPanel.Size = new System.Drawing.Size(809, 565);
-            this.MainScreenPanel.TabIndex = 8;
-            // 
-            // ControlsPanel
-            // 
-            this.ControlsPanel.Controls.Add(this.ColorMapTitle);
-            this.ControlsPanel.Controls.Add(this.ColorMapComboBox);
-            this.ControlsPanel.Controls.Add(this.ThresholdTitle);
-            this.ControlsPanel.Controls.Add(this.InvertColorsButton);
-            this.ControlsPanel.Controls.Add(this.CMThreshold);
-            this.ControlsPanel.Location = new System.Drawing.Point(563, 208);
-            this.ControlsPanel.Name = "ControlsPanel";
-            this.ControlsPanel.Size = new System.Drawing.Size(169, 119);
-            this.ControlsPanel.TabIndex = 11;
-            // 
-            // ColorMapTitle
-            // 
-            this.ColorMapTitle.AutoSize = true;
-            this.ColorMapTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
-            this.ColorMapTitle.ForeColor = System.Drawing.Color.White;
-            this.ColorMapTitle.Location = new System.Drawing.Point(3, 10);
-            this.ColorMapTitle.Name = "ColorMapTitle";
-            this.ColorMapTitle.Size = new System.Drawing.Size(71, 17);
-            this.ColorMapTitle.TabIndex = 10;
-            this.ColorMapTitle.Text = "Color Map";
-            // 
-            // ThresholdTitle
-            // 
-            this.ThresholdTitle.AutoSize = true;
-            this.ThresholdTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
-            this.ThresholdTitle.ForeColor = System.Drawing.Color.White;
-            this.ThresholdTitle.Location = new System.Drawing.Point(3, 46);
-            this.ThresholdTitle.Name = "ThresholdTitle";
-            this.ThresholdTitle.Size = new System.Drawing.Size(66, 17);
-            this.ThresholdTitle.TabIndex = 9;
-            this.ThresholdTitle.Text = "Threshold";
             // 
             // CMThreshold
             // 
             this.CMThreshold.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.CMThreshold.BackColor = System.Drawing.Color.White;
             this.CMThreshold.Font = new System.Drawing.Font("Microsoft YaHei", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CMThreshold.Location = new System.Drawing.Point(90, 43);
+            this.CMThreshold.Location = new System.Drawing.Point(95, 54);
             this.CMThreshold.Maximum = new decimal(new int[] {
             99,
             0,
@@ -339,6 +303,49 @@
             this.CMThreshold.Name = "CMThreshold";
             this.CMThreshold.Size = new System.Drawing.Size(53, 23);
             this.CMThreshold.TabIndex = 8;
+            // 
+            // ThresholdTitle
+            // 
+            this.ThresholdTitle.AutoSize = true;
+            this.ThresholdTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.ThresholdTitle.ForeColor = System.Drawing.Color.White;
+            this.ThresholdTitle.Location = new System.Drawing.Point(6, 57);
+            this.ThresholdTitle.Name = "ThresholdTitle";
+            this.ThresholdTitle.Size = new System.Drawing.Size(66, 17);
+            this.ThresholdTitle.TabIndex = 9;
+            this.ThresholdTitle.Text = "Threshold";
+            // 
+            // InvertColorsButton
+            // 
+            this.InvertColorsButton.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.InvertColorsButton.AutoSize = true;
+            this.InvertColorsButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.InvertColorsButton.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.InvertColorsButton.ForeColor = System.Drawing.Color.White;
+            this.InvertColorsButton.Location = new System.Drawing.Point(5, 86);
+            this.InvertColorsButton.Name = "InvertColorsButton";
+            this.InvertColorsButton.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.InvertColorsButton.Size = new System.Drawing.Size(102, 21);
+            this.InvertColorsButton.TabIndex = 7;
+            this.InvertColorsButton.Text = "Invert Colors";
+            this.InvertColorsButton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.InvertColorsButton.UseVisualStyleBackColor = true;
+            // 
+            // drawerAnimationTimer
+            // 
+            this.drawerAnimationTimer.Interval = 10;
+            this.drawerAnimationTimer.Tick += new System.EventHandler(this.drawerAnimationTimer_Tick);
+            // 
+            // MainScreenPanel
+            // 
+            this.MainScreenPanel.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.MainScreenPanel.AutoSize = true;
+            this.MainScreenPanel.Controls.Add(this.ControlsGroup);
+            this.MainScreenPanel.Controls.Add(this.PicturePanel);
+            this.MainScreenPanel.Location = new System.Drawing.Point(223, 43);
+            this.MainScreenPanel.Name = "MainScreenPanel";
+            this.MainScreenPanel.Size = new System.Drawing.Size(2471, 571);
+            this.MainScreenPanel.TabIndex = 8;
             // 
             // Form2
             // 
@@ -351,6 +358,7 @@
             this.Controls.Add(this.Drawer);
             this.Controls.Add(this.TopBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.MinimumSize = new System.Drawing.Size(1035, 608);
             this.Name = "Form2";
             this.Text = "Form2";
             this.Load += new System.EventHandler(this.Form2_Load);
@@ -363,11 +371,12 @@
             this.Saving.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).EndInit();
             this.PicturePanel.ResumeLayout(false);
-            this.MainScreenPanel.ResumeLayout(false);
-            this.ControlsPanel.ResumeLayout(false);
-            this.ControlsPanel.PerformLayout();
+            this.ControlsGroup.ResumeLayout(false);
+            this.ControlsGroup.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.CMThreshold)).EndInit();
+            this.MainScreenPanel.ResumeLayout(false);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -385,14 +394,14 @@
         private System.Windows.Forms.Timer drawerAnimationTimer;
         private Panel Editing;
         private Button EditingMenu;
-        private ComboBox ColorMapComboBox;
-        private CheckBox InvertColorsButton;
         private Panel MainScreenPanel;
         private Panel Saving;
         private Button SavingButton;
+        private GroupBox ControlsGroup;
+        private Label ColorMapTitle;
+        private ComboBox ColorMapComboBox;
         private NumericUpDown CMThreshold;
         private Label ThresholdTitle;
-        private Label ColorMapTitle;
-        private Panel ControlsPanel;
+        private CheckBox InvertColorsButton;
     }
 }

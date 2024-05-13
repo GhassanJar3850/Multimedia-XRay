@@ -11,12 +11,13 @@ namespace XRayProject {
         bool drawerExpanded = true;
         #endregion
 
-        #region Variables
-        private bool isMouseDown = false;
-        private Point startPoint = new Point(0, 0);
+        #region Main Definitions
+        
         private Rectangle selectedRegion;
+        private Point startPoint = new Point(0, 0);
+        private bool isMouseDown = false;
         private int currentColorMapIndex = 0;
-        private int IndicesOffsets = 0;
+        private int IndicesOffset = 0;
         #endregion
 
         #region Color Maps
@@ -126,7 +127,6 @@ namespace XRayProject {
                     e.Effect = DragDropEffects.None;
                 }
             }
-#pragma warning restore CS8602 // Dereference of a possibly null reference.
             else {
                 e.Effect = DragDropEffects.None;
             }
@@ -187,10 +187,10 @@ namespace XRayProject {
 
         private void InvertColorsButton_CheckedChanged(object sender, EventArgs e) {
             if (InvertColorsButton.Checked) {
-                IndicesOffsets = 2;
+                IndicesOffset = 2;
             }
             else {
-                IndicesOffsets = 0;
+                IndicesOffset = 0;
             }
         }
 
@@ -271,9 +271,9 @@ namespace XRayProject {
         #region Color Mapping Logic
         private Color MapColor(double brightness, double averageBrightness) {
             // Spectrum
-            Color lowColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffsets - 2)];
-            Color mediumColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffsets - 1)];
-            Color highColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffsets - 0)];
+            Color lowColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 2)];
+            Color mediumColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 1)];
+            Color highColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 0)];
 
             double percentageDifferenceFromAverage = (double)CMThreshold.Value / 100;
             double highThreshold = averageBrightness * (1 + percentageDifferenceFromAverage);
@@ -314,5 +314,6 @@ namespace XRayProject {
             return Color.FromArgb(red, green, blue);
         }
         #endregion
+
     }
 }
