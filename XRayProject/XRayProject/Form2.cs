@@ -1,6 +1,9 @@
-﻿using Emgu.CV;
-using Emgu.CV.CvEnum;
-using Emgu.CV.Structure;
+﻿using iText.IO.Image;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Element;
+using XRayProject.Properties;
+using Image = System.Drawing.Image;
 
 namespace XRayProject {
     public partial class Form2 : Form {
@@ -9,41 +12,46 @@ namespace XRayProject {
         private const int cCaption = 32;
         Point offset;
         bool drawerExpanded = true;
-        Color RectangleBorderColor = Color.Black;
+        Color RectangleBorderColor = Color.GreenYellow;
         #endregion
 
         #region Main Definitions
+        private TextOnImageDialog textOnImageDialog = new TextOnImageDialog();
         private List<Rectangle> selectedRegions = new List<Rectangle>();
         private List<Rectangle> deletedSelectedRegions = new List<Rectangle>();
         private Point startPoint = new Point(0, 0);
         private bool isMouseDown = false;
+        private int currentRectangleIndex = -1;
         private int currentColorMapIndex = 0;
         private int IndicesOffset = 0;
-        private int currentRectangleIndex = -1;
         #endregion
 
         #region Color Maps
         private List<Color[]> colorMaps = new List<Color[]>()
         {
+              new Color[] { Color.Transparent, Color.Transparent, Color.Transparent }, // None
               new Color[] { Color.Red, Color.Green, Color.Blue },
               new Color[] { Color.Cyan,Color.Magenta,Color.Yellow},
               new Color[] { Color.Orange, Color.Purple, Color.Teal},
-              new Color[] { Color.Orchid, Color.DarkKhaki, Color.Azure },
+              new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue},
         };
         #endregion
 
+        #region Form Loading
         public Form2() {
             InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.AllowDrop = true;
             this.DragEnter += new DragEventHandler(pictureBox_DragEnter!);
             this.DragDrop += new DragEventHandler(pictureBox_DragDrop!);
+            ColorMapComboBox.SelectedIndex = 0;
+            CMThreshold.Value = 25;
         }
 
         private void Form2_Load(object sender, EventArgs e) {
-            // Initializing
-            ColorMapComboBox.SelectedIndex = 0;
-            CMThreshold.Value = 20;
+
         }
+        #endregion
 
         #region Dragging and Resizing the Window
         private void TopBar_MouseDown(object sender, MouseEventArgs e) {
@@ -100,7 +108,7 @@ namespace XRayProject {
                 Drawer.Width -= drawerAnimationTimer.Interval;
                 MainScreenPanel.Location = new Point(MainScreenPanel.Location.X - drawerAnimationTimer.Interval, MainScreenPanel.Location.Y);
                 MainScreenPanel.Width += drawerAnimationTimer.Interval;
-                if (Drawer.Width <= 63) {
+                if (Drawer.Width <= 59) {
                     drawerExpanded = false;
                     drawerAnimationTimer.Stop();
                 }
@@ -151,7 +159,6 @@ namespace XRayProject {
             string[] validExtensions = { ".jpg", ".jpeg", ".png", ".gif", ".bmp" };
             return validExtensions.Contains(extension.ToLower());
         }
-
         #endregion
 
         #region Buttons and DropDown Lists
@@ -220,6 +227,18 @@ namespace XRayProject {
                 pictureBox.Invalidate();
             }
         }
+        private async void AddNoteButton_Click(object sender, EventArgs e) {
+            await Task.Run(() => textOnImageDialog.ShowDialog());
+            if (textOnImageDialog.EnteredText != null) {
+                DrawTextOnImage(textOnImageDialog.EnteredText, pictureBox.Image);
+                pictureBox.Invalidate();
+            }
+
+        }
+        private void ChangeRedoUndoButtonColorsBasedOnState() {
+            UndoButton.Image = selectedRegions.Count == 0 ? Resources.undoGreyedOut : Resources.undo;
+            RedoButton.Image = deletedSelectedRegions.Count == 0 ? Resources.redoGreyedOut : Resources.redo;
+        }
         #endregion
 
         #region Drawing Implementation
@@ -247,47 +266,50 @@ namespace XRayProject {
         }
 
         private void pictureBox_Paint(object sender, PaintEventArgs e) {
-            if (selectedRegions.Count != 0 && pictureBox.Image != null) {
+            ChangeRedoUndoButtonColorsBasedOnState();
+            if (pictureBox.Image != null) {
                 for (int i = 0; i < selectedRegions.Count; i++) {
                     using (Pen pen = new Pen(RectangleBorderColor, 2)) {
                         e.Graphics.DrawRectangle(pen, selectedRegions[i]);
                     }
+                    if (currentColorMapIndex != 0) {
+                        Bitmap bitmap = (Bitmap)pictureBox.Image;
 
-                    Bitmap bitmap = (Bitmap)pictureBox.Image;
+                        // Calculate the scaling factors
+                        float scaleX = (float)bitmap.Width / pictureBox.ClientSize.Width;
+                        float scaleY = (float)bitmap.Height / pictureBox.ClientSize.Height;
 
-                    // Calculate the scaling factors
-                    float scaleX = (float)bitmap.Width / pictureBox.ClientSize.Width;
-                    float scaleY = (float)bitmap.Height / pictureBox.ClientSize.Height;
+                        // Calculate the average brightness of the selected area
+                        int pixelCount = 0;
+                        float averageBrightness = 0f;
 
-                    // Calculate the average brightness of the selected area
-                    float averageBrightness = 0f;
-                    int pixelCount = 0;
-                    for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
-                        for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
-                            // Calculate the corresponding pixel position in the image
-                            int imageX = (int)(x * scaleX);
-                            int imageY = (int)(y * scaleY);
-                            if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
-                                Color currentColor = bitmap.GetPixel(imageX, imageY);
-                                averageBrightness += currentColor.GetBrightness();
-                                pixelCount++;
+                        for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
+                            for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
+                                // Calculate the corresponding pixel position in the image
+                                int imageX = (int)(x * scaleX);
+                                int imageY = (int)(y * scaleY);
+                                if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
+                                    Color currentColor = bitmap.GetPixel(imageX, imageY);
+                                    averageBrightness += currentColor.GetBrightness();
+                                    pixelCount++;
+                                }
                             }
                         }
-                    }
-                    averageBrightness /= pixelCount;
+                        averageBrightness /= pixelCount;
 
-                    // Map colors based on average brightness using interpolation
-                    for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
-                        for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
-                            // Calculate the corresponding pixel position in the image
-                            int imageX = (int)(x * scaleX);
-                            int imageY = (int)(y * scaleY);
-                            if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
-                                Color currentColor = bitmap.GetPixel(imageX, imageY);
-                                Color mappedColor = MapColor(currentColor.GetBrightness(), averageBrightness);
-                                Brush brush = new SolidBrush(mappedColor);
-                                e.Graphics.FillRectangle(brush, x, y, 1, 1);
-                                brush.Dispose();
+                        // Map colors based on average brightness using interpolation
+                        for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
+                            for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
+                                // Calculate the corresponding pixel position in the image
+                                int imageX = (int)(x * scaleX);
+                                int imageY = (int)(y * scaleY);
+                                if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
+                                    Color currentColor = bitmap.GetPixel(imageX, imageY);
+                                    Color mappedColor = MapColor(currentColor.GetBrightness(), averageBrightness);
+                                    Brush brush = new SolidBrush(mappedColor);
+                                    e.Graphics.FillRectangle(brush, x, y, 1, 1);
+                                    brush.Dispose();
+                                }
                             }
                         }
                     }
@@ -298,6 +320,7 @@ namespace XRayProject {
 
         #region Color Mapping Logic
         private Color MapColor(double brightness, double averageBrightness) {
+
             // Spectrum
             Color lowColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 2)];
             Color mediumColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 1)];
@@ -343,5 +366,53 @@ namespace XRayProject {
         }
         #endregion
 
+        #region Text On Image
+        private void DrawTextOnImage(string text, Image image) {
+            if (image != null) {
+                using (Graphics g = Graphics.FromImage(image)) {
+                    using (Font font = new Font("Arial", 12)) {
+                        SizeF textSize = g.MeasureString(text, font);
+                        int x = 10;
+                        int y = image.Height - (int)textSize.Height - 10;
+                        g.DrawString(text, font, Brushes.Yellow, x, y);
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region Export PDF
+        private void ExportToPdf(string filePath) {
+            using (PdfWriter writer = new PdfWriter(filePath))
+            using (PdfDocument pdf = new PdfDocument(writer))
+            using (Document document = new Document(pdf)) {
+                Paragraph paragraph = new Paragraph("Your exported content goes here.");
+                document.Add(paragraph);
+
+                if (pictureBox.Image != null) {
+                    using (MemoryStream ms = new MemoryStream()) {
+                        pictureBox.Image.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                        byte[] imageBytes = ms.ToArray();
+                        ImageData data = ImageDataFactory.Create(imageBytes);
+
+                        try {
+                            iText.Kernel.Pdf.Xobject.PdfImageXObject pdfImage = new iText.Kernel.Pdf.Xobject.PdfImageXObject(data);
+                            document.Add(new iText.Layout.Element.Image(pdfImage));
+                        }
+                        catch (Exception ex) {
+                            MessageBox.Show("Error adding image to PDF: " + ex.Message);
+                        }
+                    }
+                }
+            }
+        }
+        private void EditingMenu_Click(object sender, EventArgs e) {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK) {
+                ExportToPdf(saveFileDialog.FileName);
+            }
+        }
+        #endregion
     }
 }
