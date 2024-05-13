@@ -332,6 +332,7 @@
             this.CMThreshold.Name = "CMThreshold";
             this.CMThreshold.Size = new System.Drawing.Size(53, 23);
             this.CMThreshold.TabIndex = 8;
+            this.CMThreshold.ValueChanged += new System.EventHandler(this.CMThreshold_ValueChanged);
             // 
             // ThresholdTitle
             // 

@@ -9,6 +9,7 @@ namespace XRayProject {
         private const int cCaption = 32;
         Point offset;
         bool drawerExpanded = true;
+        Color RectangleBorderColor = Color.Black;
         #endregion
 
         #region Main Definitions
@@ -170,7 +171,7 @@ namespace XRayProject {
 
                 using (Graphics g = Graphics.FromImage(bitmap)) {
                     for (int i = 0; i < selectedRegions.Count; i++) {
-                        using (Pen pen = new Pen(Color.Yellow, 2)) {
+                        using (Pen pen = new Pen(RectangleBorderColor, 2)) {
                             g.DrawRectangle(pen, selectedRegions[i]);
                         }
                     }
@@ -199,6 +200,9 @@ namespace XRayProject {
             }
             pictureBox.Invalidate();
 
+        }
+        private void CMThreshold_ValueChanged(object sender, EventArgs e) {
+            pictureBox.Invalidate();
         }
         private void UndoButton_Click(object sender, EventArgs e) {
             if (selectedRegions.Count != 0) {
@@ -245,7 +249,7 @@ namespace XRayProject {
         private void pictureBox_Paint(object sender, PaintEventArgs e) {
             if (selectedRegions.Count != 0 && pictureBox.Image != null) {
                 for (int i = 0; i < selectedRegions.Count; i++) {
-                    using (Pen pen = new Pen(Color.Black, 2)) {
+                    using (Pen pen = new Pen(RectangleBorderColor, 2)) {
                         e.Graphics.DrawRectangle(pen, selectedRegions[i]);
                     }
 
@@ -338,5 +342,6 @@ namespace XRayProject {
             return Color.FromArgb(red, green, blue);
         }
         #endregion
+
     }
 }
