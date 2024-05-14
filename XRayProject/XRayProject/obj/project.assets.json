@@ -5760,26 +5760,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ccsmu\\.nuget\\packages\\": {}
+    "C:\\Users\\Kosai\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
+      "projectUniqueName": "C:\\Users\\Kosai\\Documents\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
       "projectName": "XRayProject",
-      "projectPath": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
-      "packagesPath": "C:\\Users\\ccsmu\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ccsmu\\Documents\\GitHub\\MultimediaXRay\\multimedia-xray\\XRayProject\\XRayProject\\obj\\",
+      "projectPath": "C:\\Users\\Kosai\\Documents\\multimedia-xray\\XRayProject\\XRayProject\\XRayProject.csproj",
+      "packagesPath": "C:\\Users\\Kosai\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Kosai\\Documents\\multimedia-xray\\XRayProject\\XRayProject\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\ccsmu\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\Kosai\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net6.0-windows"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -5792,6 +5790,11 @@
         "warnAsError": [
           "NU1605"
         ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
       }
     },
     "frameworks": {
@@ -5838,6 +5841,24 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[6.0.29, 6.0.29]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[6.0.29, 6.0.29]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[6.0.29, 6.0.29]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[6.0.29, 6.0.29]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
@@ -5846,7 +5867,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.402\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.204\\RuntimeIdentifierGraph.json"
       }
     }
   },
