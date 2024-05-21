@@ -31,6 +31,8 @@
             this.Drawer = new System.Windows.Forms.FlowLayoutPanel();
             this.AddImagePanel = new System.Windows.Forms.Panel();
             this.AddImage = new System.Windows.Forms.Button();
+            this.Search = new System.Windows.Forms.Panel();
+            this.SearchTab = new System.Windows.Forms.Button();
             this.Editing = new System.Windows.Forms.Panel();
             this.EditingMenu = new System.Windows.Forms.Button();
             this.Saving = new System.Windows.Forms.Panel();
@@ -38,6 +40,8 @@
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.PicturePanel = new System.Windows.Forms.Panel();
             this.ControlsGroup = new System.Windows.Forms.GroupBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.UndoButton = new System.Windows.Forms.PictureBox();
             this.AddNoteButton = new System.Windows.Forms.PictureBox();
             this.AddVoiceRecordButton = new System.Windows.Forms.PictureBox();
@@ -54,6 +58,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.DrawerButton)).BeginInit();
             this.Drawer.SuspendLayout();
             this.AddImagePanel.SuspendLayout();
+            this.Search.SuspendLayout();
             this.Editing.SuspendLayout();
             this.Saving.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).BeginInit();
@@ -136,6 +141,7 @@
             // 
             this.Drawer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(24)))), ((int)(((byte)(29)))));
             this.Drawer.Controls.Add(this.AddImagePanel);
+            this.Drawer.Controls.Add(this.Search);
             this.Drawer.Controls.Add(this.Editing);
             this.Drawer.Controls.Add(this.Saving);
             this.Drawer.Dock = System.Windows.Forms.DockStyle.Left;
@@ -162,7 +168,7 @@
             this.AddImage.ForeColor = System.Drawing.Color.White;
             this.AddImage.Image = global::XRayProject.Properties.Resources._2661440;
             this.AddImage.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.AddImage.Location = new System.Drawing.Point(-6, -7);
+            this.AddImage.Location = new System.Drawing.Point(-4, -7);
             this.AddImage.Name = "AddImage";
             this.AddImage.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.AddImage.Size = new System.Drawing.Size(242, 70);
@@ -171,10 +177,36 @@
             this.AddImage.UseVisualStyleBackColor = false;
             this.AddImage.Click += new System.EventHandler(this.AddImage_Click);
             // 
+            // Search
+            // 
+            this.Search.Controls.Add(this.SearchTab);
+            this.Search.Location = new System.Drawing.Point(3, 69);
+            this.Search.Name = "Search";
+            this.Search.Size = new System.Drawing.Size(214, 59);
+            this.Search.TabIndex = 6;
+            // 
+            // SearchTab
+            // 
+            this.SearchTab.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(24)))), ((int)(((byte)(29)))));
+            this.SearchTab.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.SearchTab.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.SearchTab.Font = new System.Drawing.Font("Microsoft YaHei", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SearchTab.ForeColor = System.Drawing.Color.White;
+            this.SearchTab.Image = global::XRayProject.Properties.Resources.search_icon;
+            this.SearchTab.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.SearchTab.Location = new System.Drawing.Point(-4, -7);
+            this.SearchTab.Name = "SearchTab";
+            this.SearchTab.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.SearchTab.Size = new System.Drawing.Size(242, 70);
+            this.SearchTab.TabIndex = 2;
+            this.SearchTab.Text = "Search";
+            this.SearchTab.UseVisualStyleBackColor = false;
+            this.SearchTab.Click += new System.EventHandler(this.SearchTab_Click);
+            // 
             // Editing
             // 
             this.Editing.Controls.Add(this.EditingMenu);
-            this.Editing.Location = new System.Drawing.Point(3, 69);
+            this.Editing.Location = new System.Drawing.Point(3, 134);
             this.Editing.Name = "Editing";
             this.Editing.Size = new System.Drawing.Size(214, 59);
             this.Editing.TabIndex = 4;
@@ -186,21 +218,21 @@
             this.EditingMenu.Cursor = System.Windows.Forms.Cursors.Hand;
             this.EditingMenu.Font = new System.Drawing.Font("Microsoft YaHei", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.EditingMenu.ForeColor = System.Drawing.Color.White;
-            this.EditingMenu.Image = global::XRayProject.Properties.Resources.pdfIcon;
+            this.EditingMenu.Image = global::XRayProject.Properties.Resources.edit_Icon;
             this.EditingMenu.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.EditingMenu.Location = new System.Drawing.Point(-6, -7);
+            this.EditingMenu.Location = new System.Drawing.Point(-4, -7);
             this.EditingMenu.Name = "EditingMenu";
             this.EditingMenu.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.EditingMenu.Size = new System.Drawing.Size(242, 70);
             this.EditingMenu.TabIndex = 2;
-            this.EditingMenu.Text = "Export PDF";
+            this.EditingMenu.Text = "Editing";
             this.EditingMenu.UseVisualStyleBackColor = false;
             this.EditingMenu.Click += new System.EventHandler(this.EditingMenu_Click);
             // 
             // Saving
             // 
             this.Saving.Controls.Add(this.SavingButton);
-            this.Saving.Location = new System.Drawing.Point(3, 134);
+            this.Saving.Location = new System.Drawing.Point(3, 199);
             this.Saving.Name = "Saving";
             this.Saving.Size = new System.Drawing.Size(214, 59);
             this.Saving.TabIndex = 5;
@@ -214,7 +246,7 @@
             this.SavingButton.ForeColor = System.Drawing.Color.White;
             this.SavingButton.Image = global::XRayProject.Properties.Resources.saveicon;
             this.SavingButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.SavingButton.Location = new System.Drawing.Point(-6, -7);
+            this.SavingButton.Location = new System.Drawing.Point(-4, -7);
             this.SavingButton.Name = "SavingButton";
             this.SavingButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.SavingButton.Size = new System.Drawing.Size(242, 70);
@@ -232,7 +264,7 @@
             this.pictureBox.InitialImage = global::XRayProject.Properties.Resources.imagePlaceHolder;
             this.pictureBox.Location = new System.Drawing.Point(0, -1);
             this.pictureBox.Name = "pictureBox";
-            this.pictureBox.Size = new System.Drawing.Size(548, 548);
+            this.pictureBox.Size = new System.Drawing.Size(551, 548);
             this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox.TabIndex = 4;
             this.pictureBox.TabStop = false;
@@ -251,12 +283,14 @@
             this.PicturePanel.Controls.Add(this.pictureBox);
             this.PicturePanel.Location = new System.Drawing.Point(3, 7);
             this.PicturePanel.Name = "PicturePanel";
-            this.PicturePanel.Size = new System.Drawing.Size(550, 550);
+            this.PicturePanel.Size = new System.Drawing.Size(553, 550);
             this.PicturePanel.TabIndex = 5;
             // 
             // ControlsGroup
             // 
             this.ControlsGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.ControlsGroup.Controls.Add(this.label1);
+            this.ControlsGroup.Controls.Add(this.comboBox1);
             this.ControlsGroup.Controls.Add(this.UndoButton);
             this.ControlsGroup.Controls.Add(this.AddNoteButton);
             this.ControlsGroup.Controls.Add(this.AddVoiceRecordButton);
@@ -269,19 +303,51 @@
             this.ControlsGroup.Controls.Add(this.InvertColorsButton);
             this.ControlsGroup.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ControlsGroup.ForeColor = System.Drawing.Color.White;
-            this.ControlsGroup.Location = new System.Drawing.Point(605, 28);
+            this.ControlsGroup.Location = new System.Drawing.Point(608, 28);
             this.ControlsGroup.Name = "ControlsGroup";
-            this.ControlsGroup.Size = new System.Drawing.Size(169, 496);
+            this.ControlsGroup.Size = new System.Drawing.Size(181, 496);
             this.ControlsGroup.TabIndex = 7;
             this.ControlsGroup.TabStop = false;
             this.ControlsGroup.Text = "Options";
+            // 
+            // label1
+            // 
+            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(15, 111);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(36, 17);
+            this.label1.TabIndex = 17;
+            this.label1.Text = "Filter";
+            // 
+            // comboBox1
+            // 
+            this.comboBox1.AllowDrop = true;
+            this.comboBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.comboBox1.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.comboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(24)))), ((int)(((byte)(29)))));
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Items.AddRange(new object[] {
+            "None",
+            "Red ",
+            "Blue",
+            "Green ",
+            "Magenta"});
+            this.comboBox1.Location = new System.Drawing.Point(92, 107);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(81, 25);
+            this.comboBox1.TabIndex = 16;
+            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
             // UndoButton
             // 
             this.UndoButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.UndoButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.UndoButton.Image = global::XRayProject.Properties.Resources.undo;
-            this.UndoButton.Location = new System.Drawing.Point(41, 23);
+            this.UndoButton.Location = new System.Drawing.Point(47, 23);
             this.UndoButton.Name = "UndoButton";
             this.UndoButton.Size = new System.Drawing.Size(32, 32);
             this.UndoButton.TabIndex = 11;
@@ -293,7 +359,7 @@
             this.AddNoteButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.AddNoteButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.AddNoteButton.Image = global::XRayProject.Properties.Resources.note;
-            this.AddNoteButton.Location = new System.Drawing.Point(19, 445);
+            this.AddNoteButton.Location = new System.Drawing.Point(26, 445);
             this.AddNoteButton.Name = "AddNoteButton";
             this.AddNoteButton.Size = new System.Drawing.Size(32, 32);
             this.AddNoteButton.TabIndex = 13;
@@ -305,7 +371,7 @@
             this.AddVoiceRecordButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.AddVoiceRecordButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.AddVoiceRecordButton.Image = global::XRayProject.Properties.Resources.voiceRecord;
-            this.AddVoiceRecordButton.Location = new System.Drawing.Point(68, 445);
+            this.AddVoiceRecordButton.Location = new System.Drawing.Point(76, 445);
             this.AddVoiceRecordButton.Name = "AddVoiceRecordButton";
             this.AddVoiceRecordButton.Size = new System.Drawing.Size(32, 32);
             this.AddVoiceRecordButton.TabIndex = 14;
@@ -316,7 +382,7 @@
             this.ReportButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.ReportButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.ReportButton.Image = global::XRayProject.Properties.Resources.report1;
-            this.ReportButton.Location = new System.Drawing.Point(115, 445);
+            this.ReportButton.Location = new System.Drawing.Point(124, 445);
             this.ReportButton.Name = "ReportButton";
             this.ReportButton.Size = new System.Drawing.Size(32, 32);
             this.ReportButton.TabIndex = 15;
@@ -327,7 +393,7 @@
             this.RedoButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.RedoButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.RedoButton.Image = global::XRayProject.Properties.Resources.redo;
-            this.RedoButton.Location = new System.Drawing.Point(100, 23);
+            this.RedoButton.Location = new System.Drawing.Point(106, 23);
             this.RedoButton.Name = "RedoButton";
             this.RedoButton.Size = new System.Drawing.Size(32, 32);
             this.RedoButton.TabIndex = 12;
@@ -340,7 +406,7 @@
             this.ColorMapTitle.AutoSize = true;
             this.ColorMapTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ColorMapTitle.ForeColor = System.Drawing.Color.White;
-            this.ColorMapTitle.Location = new System.Drawing.Point(14, 73);
+            this.ColorMapTitle.Location = new System.Drawing.Point(15, 73);
             this.ColorMapTitle.Name = "ColorMapTitle";
             this.ColorMapTitle.Size = new System.Drawing.Size(71, 17);
             this.ColorMapTitle.TabIndex = 10;
@@ -356,13 +422,13 @@
             this.ColorMapComboBox.FormattingEnabled = true;
             this.ColorMapComboBox.Items.AddRange(new object[] {
             "None",
-            "RGB",
-            "CMY",
-            "OPT",
-            "Rand"});
-            this.ColorMapComboBox.Location = new System.Drawing.Point(99, 69);
+            "Red ",
+            "Blue",
+            "Green ",
+            "Magenta"});
+            this.ColorMapComboBox.Location = new System.Drawing.Point(92, 69);
             this.ColorMapComboBox.Name = "ColorMapComboBox";
-            this.ColorMapComboBox.Size = new System.Drawing.Size(60, 25);
+            this.ColorMapComboBox.Size = new System.Drawing.Size(81, 25);
             this.ColorMapComboBox.TabIndex = 6;
             this.ColorMapComboBox.SelectedIndexChanged += new System.EventHandler(this.ColorMapComboBox_SelectedIndexChanged);
             // 
@@ -371,14 +437,14 @@
             this.CMThreshold.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.CMThreshold.BackColor = System.Drawing.Color.White;
             this.CMThreshold.Font = new System.Drawing.Font("Microsoft YaHei", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CMThreshold.Location = new System.Drawing.Point(99, 102);
+            this.CMThreshold.Location = new System.Drawing.Point(92, 146);
             this.CMThreshold.Maximum = new decimal(new int[] {
             99,
             0,
             0,
             0});
             this.CMThreshold.Name = "CMThreshold";
-            this.CMThreshold.Size = new System.Drawing.Size(60, 23);
+            this.CMThreshold.Size = new System.Drawing.Size(81, 23);
             this.CMThreshold.TabIndex = 8;
             this.CMThreshold.ValueChanged += new System.EventHandler(this.CMThreshold_ValueChanged);
             // 
@@ -388,7 +454,7 @@
             this.ThresholdTitle.AutoSize = true;
             this.ThresholdTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ThresholdTitle.ForeColor = System.Drawing.Color.White;
-            this.ThresholdTitle.Location = new System.Drawing.Point(14, 106);
+            this.ThresholdTitle.Location = new System.Drawing.Point(15, 150);
             this.ThresholdTitle.Name = "ThresholdTitle";
             this.ThresholdTitle.Size = new System.Drawing.Size(66, 17);
             this.ThresholdTitle.TabIndex = 9;
@@ -401,7 +467,7 @@
             this.InvertColorsButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.InvertColorsButton.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.InvertColorsButton.ForeColor = System.Drawing.Color.White;
-            this.InvertColorsButton.Location = new System.Drawing.Point(13, 135);
+            this.InvertColorsButton.Location = new System.Drawing.Point(15, 182);
             this.InvertColorsButton.Name = "InvertColorsButton";
             this.InvertColorsButton.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.InvertColorsButton.Size = new System.Drawing.Size(102, 21);
@@ -418,12 +484,11 @@
             // 
             // MainScreenPanel
             // 
-            this.MainScreenPanel.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.MainScreenPanel.Controls.Add(this.ControlsGroup);
             this.MainScreenPanel.Controls.Add(this.PicturePanel);
-            this.MainScreenPanel.Location = new System.Drawing.Point(223, 43);
+            this.MainScreenPanel.Location = new System.Drawing.Point(220, 43);
             this.MainScreenPanel.Name = "MainScreenPanel";
-            this.MainScreenPanel.Size = new System.Drawing.Size(812, 565);
+            this.MainScreenPanel.Size = new System.Drawing.Size(815, 565);
             this.MainScreenPanel.TabIndex = 8;
             // 
             // Form2
@@ -446,6 +511,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.DrawerButton)).EndInit();
             this.Drawer.ResumeLayout(false);
             this.AddImagePanel.ResumeLayout(false);
+            this.Search.ResumeLayout(false);
             this.Editing.ResumeLayout(false);
             this.Saving.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox)).EndInit();
@@ -491,5 +557,9 @@
         private PictureBox AddNoteButton;
         private PictureBox AddVoiceRecordButton;
         private PictureBox ReportButton;
+        private Panel Search;
+        private Button SearchTab;
+        private Label label1;
+        private ComboBox comboBox1;
     }
 }

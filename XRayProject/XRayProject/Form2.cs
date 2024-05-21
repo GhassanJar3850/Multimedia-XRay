@@ -23,6 +23,7 @@ namespace XRayProject {
         private bool isMouseDown = false;
         private int currentRectangleIndex = -1;
         private int currentColorMapIndex = 0;
+        private int currentFilterIndex = 0;
         private int IndicesOffset = 0;
         #endregion
 
@@ -30,10 +31,16 @@ namespace XRayProject {
         private List<Color[]> colorMaps = new List<Color[]>()
         {
               new Color[] { Color.Transparent, Color.Transparent, Color.Transparent }, // None
-              new Color[] { Color.Red, Color.Green, Color.Blue },
-              new Color[] { Color.Cyan,Color.Magenta,Color.Yellow},
-              new Color[] { Color.Orange, Color.Purple, Color.Teal},
-              new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue},
+              new Color[] { Color.Red, Color.Green, Color.Blue }, //RGB
+              new Color[] { Color.Cyan,Color.Magenta,Color.Yellow}, //CMY
+              new Color[] { Color.Orange, Color.Purple, Color.Teal}, // OPT
+              new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue}, //OTHER
+
+              //new Color[] { Color.Transparent, Color.Transparent,Color.Red }, 
+              //new Color[] { Color.Transparent, Color.Transparent,Color.Blue}, 
+              //new Color[] { Color.Transparent, Color.Transparent,Color.Green }, 
+              //new Color[] { Color.Transparent, Color.Transparent,Color.Magenta}, 
+
         };
         #endregion
 
@@ -268,6 +275,27 @@ namespace XRayProject {
         private void pictureBox_Paint(object sender, PaintEventArgs e) {
             ChangeRedoUndoButtonColorsBasedOnState();
             if (pictureBox.Image != null) {
+                if(currentFilterIndex != 0) {
+                    Bitmap bitmap = (Bitmap)pictureBox.Image;
+
+                    // Calculate the scaling factors
+                    float scaleX = (float)bitmap.Width / pictureBox.ClientSize.Width;
+                    float scaleY = (float)bitmap.Height / pictureBox.ClientSize.Height;
+                    for (int x = 0; x < pictureBox.ClientSize.Width; x++) {
+                        for (int y = 0; y < pictureBox.ClientSize.Height; y++) {
+                            int imageX = (int)(x * scaleX);
+                            int imageY = (int)(y * scaleY);
+                            if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
+                                Color currentColor = bitmap.GetPixel(imageX, imageY);
+                                Color mappedColor = MapColor(currentColor.GetBrightness(), 0.5f,true);
+                                Brush brush = new SolidBrush(mappedColor);
+                                e.Graphics.FillRectangle(brush, x, y, 1, 1);
+                                brush.Dispose();
+                            }
+                        }
+                    }
+                }
+
                 for (int i = 0; i < selectedRegions.Count; i++) {
                     using (Pen pen = new Pen(RectangleBorderColor, 2)) {
                         e.Graphics.DrawRectangle(pen, selectedRegions[i]);
@@ -316,15 +344,17 @@ namespace XRayProject {
                 }
             }
         }
+
+        
         #endregion
 
         #region Color Mapping Logic
-        private Color MapColor(double brightness, double averageBrightness) {
+        private Color MapColor(double brightness, double averageBrightness,bool isFilter = false) {
 
             // Spectrum
-            Color lowColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 2)];
-            Color mediumColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 1)];
-            Color highColor = colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 0)];
+            Color lowColor = colorMaps[!isFilter ? currentColorMapIndex:currentFilterIndex][Math.Abs(IndicesOffset - 2)];
+            Color mediumColor = colorMaps[!isFilter ? currentColorMapIndex: currentFilterIndex][Math.Abs(IndicesOffset - 1)];
+            Color highColor = colorMaps[!isFilter ? currentColorMapIndex: currentFilterIndex][Math.Abs(IndicesOffset - 0)];
 
             double percentageDifferenceFromAverage = (double)CMThreshold.Value / 100;
             double highThreshold = averageBrightness * (1 + percentageDifferenceFromAverage);
@@ -383,6 +413,11 @@ namespace XRayProject {
 
         #region Export PDF
         private void ExportToPdf(string filePath) {
+            //SaveFileDialog saveFileDialog = new SaveFileDialog();
+            //saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+            //if (saveFileDialog.ShowDialog() == DialogResult.OK) {
+            //    ExportToPdf(saveFileDialog.FileName);
+            //}
             using (PdfWriter writer = new PdfWriter(filePath))
             using (PdfDocument pdf = new PdfDocument(writer))
             using (Document document = new Document(pdf)) {
@@ -406,13 +441,17 @@ namespace XRayProject {
                 }
             }
         }
-        private void EditingMenu_Click(object sender, EventArgs e) {
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
-            if (saveFileDialog.ShowDialog() == DialogResult.OK) {
-                ExportToPdf(saveFileDialog.FileName);
-            }
-        }
         #endregion
+        private void EditingMenu_Click(object sender, EventArgs e) {
+
+        }
+        private void SearchTab_Click(object sender, EventArgs e) {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e) {
+            currentFilterIndex = comboBox1.SelectedIndex;
+            pictureBox.Invalidate();
+        }
     }
 }
