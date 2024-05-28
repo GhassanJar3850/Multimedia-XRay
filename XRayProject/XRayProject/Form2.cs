@@ -223,6 +223,10 @@ namespace XRayProject {
             currentColorMapIndex = ColorMapComboBox.SelectedIndex;
             pictureBox.Invalidate();
         }
+        private void FilterSelect_SelectedIndexChanged(object sender, EventArgs e) {
+            currentFilterIndex = FilterSelect.SelectedIndex;
+            pictureBox.Invalidate();
+        }
         private void InvertColorsButton_CheckedChanged(object sender, EventArgs e) {
             if (InvertColorsButton.Checked) {
                 IndicesOffset = 2;
@@ -483,6 +487,14 @@ namespace XRayProject {
                 }
             }
         }
+
+        private void ExportPDFButton_Click(object sender, EventArgs e) {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK) {
+                ExportToPdf(saveFileDialog.FileName);
+            }
+        }
         #endregion
 
         #region Image Comparison
@@ -567,21 +579,13 @@ namespace XRayProject {
         }
         #endregion
 
-        private void FilterSelect_SelectedIndexChanged(object sender, EventArgs e) {
-            currentFilterIndex = FilterSelect.SelectedIndex;
-            pictureBox.Invalidate();
+        #region Medical Report
+        private void ReportButton_Click(object sender, EventArgs e) {
+            reportDialog.ShowDialog();
         }
+        #endregion
 
-        private void pictureBox_Click(object sender, EventArgs e) {
-        }
-        //private void InitializeListView() {
-        //    listViewResults.View = View.Details;
-        //    listViewResults.Columns.Add("Name", 200);
-        //    listViewResults.Columns.Add("Size (KB)", 100);
-        //    listViewResults.Columns.Add("Modification Date", 200);
-        //    listViewResults.SmallImageList = imageList;
-        //}
-
+        #region Search
         private void InitializeImageList() {
             imageList.Images.Clear();
             imageList = new ImageList();
@@ -589,13 +593,13 @@ namespace XRayProject {
             imageList.ColorDepth = ColorDepth.Depth32Bit;
         }
 
-
         private void InitializeListView() {
             listViewResults.View = View.Details;
             listViewResults.Columns.Add("Name", (int)(listViewResults.Size.Width * 0.4));
             listViewResults.Columns.Add("Size (KB)", (int)(listViewResults.Size.Width * 0.2));
             listViewResults.Columns.Add("Modification Date", (int)(listViewResults.Size.Width * 0.375));
         }
+
         private void btnSearch_Click(object sender, EventArgs e) {
             string directory = txtDirectory.Text;
             string query = txtQuery.Text;
@@ -757,29 +761,14 @@ namespace XRayProject {
             }
         }
 
-        private void ExportPDFButton_Click(object sender, EventArgs e) {
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
-            if (saveFileDialog.ShowDialog() == DialogResult.OK) {
-                ExportToPdf(saveFileDialog.FileName);
-            }
-        }
-
-        private void ReportButton_Click(object sender, EventArgs e) {
-            reportDialog.ShowDialog();
-        }
-
-        private void button1_Click(object sender, EventArgs e) {
-            
-        }
+        #endregion
     }
 }
 
 //this.tabControl1.Appearance = TabAppearance.FlatButtons;
 //this.tabControl1.ItemSize = new Size(0, 1);
 //this.tabControl1.SizeMode = TabSizeMode.Fixed;
-
-/* Custom List View Header Color */
+//
 //this.listViewResults.DrawColumnHeader += new DrawListViewColumnHeaderEventHandler(this.listViewResults_DrawColumnHeader);
 //private void listViewResults_DrawColumnHeader(object sender,
 //                                    DrawListViewColumnHeaderEventArgs e) {
