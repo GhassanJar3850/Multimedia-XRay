@@ -64,7 +64,15 @@
               "target": "Package",
               "version": "[5.5.13.3, )"
             },
-            "itext": {
+            "itext7": {
+              "target": "Package",
+              "version": "[8.0.4, )"
+            },
+            "itext7.bouncy-castle-adapter": {
+              "target": "Package",
+              "version": "[8.0.4, )"
+            },
+            "itext7.bouncy-castle-fips-adapter": {
               "target": "Package",
               "version": "[8.0.4, )"
             }

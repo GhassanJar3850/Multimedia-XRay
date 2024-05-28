@@ -1,11 +1,12 @@
 ﻿using iText.IO.Image;
+using iText.Kernel.Colors;
 using iText.Kernel.Pdf;
 using iText.Layout;
 using iText.Layout.Element;
 using System.Collections;
-using System.Windows.Forms;
-using System.Windows.Forms.Design;
+using System.Diagnostics;
 using XRayProject.Properties;
+using Color = System.Drawing.Color;
 using Image = System.Drawing.Image;
 
 namespace XRayProject {
@@ -21,7 +22,7 @@ namespace XRayProject {
 
         #region Main Definitions
         private TextOnImageDialog textOnImageDialog = new TextOnImageDialog();
-        private writeReportDialog dialog = new writeReportDialog();
+        private writeReportDialog reportDialog = new writeReportDialog();
         private List<Rectangle> selectedRegions = new List<Rectangle>();
         private List<Rectangle> deletedSelectedRegions = new List<Rectangle>();
         private Point startPoint = new Point(0, 0);
@@ -192,7 +193,7 @@ namespace XRayProject {
 
         }
         private void SavingButton_Click(object sender, EventArgs e) {
-            if (pictureBox.Image != null && selectedRegions.Count != 0) {
+            if (pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.EnteredText != null)) {
                 Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
 
                 pictureBox.DrawToBitmap(bitmap, new Rectangle(0, 0, pictureBox.Width, pictureBox.Height));
@@ -213,6 +214,9 @@ namespace XRayProject {
                 if (result == DialogResult.OK) {
                     bitmap.Save(saveFileDialog.FileName);
                 }
+            }
+            else {
+                MessageBox.Show("You have to edit the image in order to save it.");
             }
         }
         private void ColorMapComboBox_SelectedIndexChanged(object sender, EventArgs e) {
@@ -427,7 +431,7 @@ namespace XRayProject {
             if (image != null) {
                 using (Graphics g = Graphics.FromImage(image)) {
                     int min = Math.Min(image.Width, image.Height);
-                    using (Font font = new Font("Arial", (int)Math.Sqrt(min)-2)) {
+                    using (Font font = new Font("Arial", (int)Math.Sqrt(min) - 2)) {
                         SizeF textSize = g.MeasureString(text, font);
                         int x = 10;
                         int y = image.Height - (int)textSize.Height - 10;
@@ -440,16 +444,31 @@ namespace XRayProject {
 
         #region Export PDF
         private void ExportToPdf(string filePath) {
-            
             using (PdfWriter writer = new PdfWriter(filePath))
             using (PdfDocument pdf = new PdfDocument(writer))
             using (Document document = new Document(pdf)) {
-                Paragraph paragraph = new Paragraph("Your exported content goes here.");
+                iText.Kernel.Colors.Color backgroundColor = new DeviceRgb(47, 79, 79);
+                document.SetBackgroundColor(backgroundColor);
+
+                Paragraph paragraph = new Paragraph("\n\n\n" + reportDialog.ReportText);
+                paragraph.SetHorizontalAlignment(iText.Layout.Properties.HorizontalAlignment.CENTER);
                 document.Add(paragraph);
+
+                Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
+
+                pictureBox.DrawToBitmap(bitmap, new Rectangle(0, 0, pictureBox.Width, pictureBox.Height));
+
+                using (Graphics g = Graphics.FromImage(bitmap)) {
+                    for (int i = 0; i < selectedRegions.Count; i++) {
+                        using (Pen pen = new Pen(RectangleBorderColor, 2)) {
+                            g.DrawRectangle(pen, selectedRegions[i]);
+                        }
+                    }
+                }
 
                 if (pictureBox.Image != null) {
                     using (MemoryStream ms = new MemoryStream()) {
-                        pictureBox.Image.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                        bitmap.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
                         byte[] imageBytes = ms.ToArray();
                         ImageData data = ImageDataFactory.Create(imageBytes);
 
@@ -566,7 +585,7 @@ namespace XRayProject {
         private void InitializeImageList() {
             imageList.Images.Clear();
             imageList = new ImageList();
-            imageList.ImageSize = new Size(64, 64); // Set the size of the thumbnails
+            imageList.ImageSize = new Size(48, 48); // Set the size of the thumbnails
             imageList.ColorDepth = ColorDepth.Depth32Bit;
         }
 
@@ -583,7 +602,7 @@ namespace XRayProject {
 
             if (Directory.Exists(directory)) {
                 var files = Directory.GetFiles(directory, "*.*", SearchOption.AllDirectories)
-                    .Where(f => new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp" }.Contains(Path.GetExtension(f).ToLower()) &&
+                    .Where(f => new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".pdf", ".zip", ".rar", ".tar", ".tar.gz" }.Contains(Path.GetExtension(f).ToLower()) &&
                                 Path.GetFileName(f).Contains(query, StringComparison.OrdinalIgnoreCase))
                     .Select(f => new FileInfo(f))
                     .OrderBy(f => f.Length) // Sort by size
@@ -601,10 +620,19 @@ namespace XRayProject {
                     item.SubItems.Add(file.LastWriteTime.ToString());
 
                     // Generate a thumbnail for the image
-                    Image thumbnail = GenerateThumbnail(file.FullName);
-                    imageList.Images.Add(thumbnail);
-                    item.ImageIndex = imageIndex++; // Correctly set ImageIndex
-
+                    if (!file.Name.Contains(".pdf") && !file.Name.Contains(".zip") && !file.Name.Contains(".rar") && !file.Name.Contains(".tar") && !file.Name.Contains(".tar.gz")) {
+                        Image thumbnail = GenerateThumbnail(file.FullName);
+                        imageList.Images.Add(thumbnail);
+                        item.ImageIndex = imageIndex++; // Correctly set ImageIndex
+                    }
+                    else if (file.Name.Contains(".pdf")) {
+                        imageList.Images.Add(Resources.pdfIcon);
+                        item.ImageIndex = imageIndex++;
+                    }
+                    else {
+                        imageList.Images.Add(Resources.compressedIcon);
+                        item.ImageIndex = imageIndex++;
+                    }
                     listViewResults.Items.Add(item);
                     listViewResults.LargeImageList = imageList;
                     listViewResults.SmallImageList = imageList;
@@ -626,23 +654,26 @@ namespace XRayProject {
             if (listViewResults.SelectedItems.Count > 0) {
                 ListViewItem selectedItem = listViewResults.SelectedItems[0];
                 string filePath = selectedItem.Tag.ToString();
+                if (!filePath.Contains(".pdf") && !filePath.Contains(".zip") && !filePath.Contains(".rar") && !filePath.Contains(".tar") && !filePath.Contains(".tar.gz")) {
+                    imageOptionsDialog customDialog = new imageOptionsDialog();
 
-                imageOptionsDialog customDialog = new imageOptionsDialog();
+                    DialogResult dialogResult = customDialog.ShowDialog();
 
-                DialogResult dialogResult = customDialog.ShowDialog();
-
-                switch (dialogResult) {
-                    case DialogResult.Yes:
-                        pictureBox.Image = new Bitmap(filePath);
-                        tabControl1.SelectedTab = editingTabPage;
-                        break;
-                    case DialogResult.No:
-                        ShowImagePreview(filePath, selectedItem.Name);
-                        break;
-                    case DialogResult.Cancel:
-                        break;
+                    switch (dialogResult) {
+                        case DialogResult.Yes:
+                            pictureBox.Image = new Bitmap(filePath);
+                            tabControl1.SelectedTab = editingTabPage;
+                            break;
+                        case DialogResult.No:
+                            ShowImagePreview(filePath, selectedItem.Name);
+                            break;
+                        case DialogResult.Cancel:
+                            break;
+                    }
                 }
-
+                else {
+                    Process.Start("cmd", $"/c start \"\" \"{filePath}\"");
+                }
             }
         }
 
@@ -735,7 +766,11 @@ namespace XRayProject {
         }
 
         private void ReportButton_Click(object sender, EventArgs e) {
-            dialog.ShowDialog();
+            reportDialog.ShowDialog();
+        }
+
+        private void button1_Click(object sender, EventArgs e) {
+            
         }
     }
 }

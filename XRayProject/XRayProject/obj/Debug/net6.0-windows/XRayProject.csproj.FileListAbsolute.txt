@@ -154,3 +154,8 @@ C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayP
 C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\Newtonsoft.Json.dll
 C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\obj\Debug\net6.0-windows\XRayProject.imageOptionsDialog.resources
 C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\obj\Debug\net6.0-windows\XRayProject.writeReportDialog.resources
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\BouncyCastle.Cryptography.dll
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\itext.bouncy-castle-adapter.dll
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\bc-fips-1.0.2.dll
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\bcpkix-fips-1.0.2.dll
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\itext.bouncy-castle-fips-adapter.dll
