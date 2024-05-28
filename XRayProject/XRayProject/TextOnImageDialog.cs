@@ -27,5 +27,13 @@ namespace XRayProject {
             EnteredText = TextOnImageBox.Text;
             Close();
         }
+
+        private void TextOnImageBox_TextChanged(object sender, EventArgs e) {
+
+        }
+
+        private void Title_Click(object sender, EventArgs e) {
+
+        }
     }
 }

@@ -40,6 +40,7 @@
             this.TextOnImageBox.Name = "TextOnImageBox";
             this.TextOnImageBox.Size = new System.Drawing.Size(260, 62);
             this.TextOnImageBox.TabIndex = 0;
+            this.TextOnImageBox.TextChanged += new System.EventHandler(this.TextOnImageBox_TextChanged);
             // 
             // CancelButton
             // 
@@ -79,6 +80,7 @@
             this.Title.Size = new System.Drawing.Size(122, 21);
             this.Title.TabIndex = 3;
             this.Title.Text = "Add Comment";
+            this.Title.Click += new System.EventHandler(this.Title_Click);
             // 
             // TextOnImageDialog
             // 

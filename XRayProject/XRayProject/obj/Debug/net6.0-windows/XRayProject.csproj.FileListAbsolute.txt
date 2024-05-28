@@ -152,3 +152,5 @@ C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayP
 C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\Microsoft.Extensions.Options.dll
 C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\Microsoft.Extensions.Primitives.dll
 C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\Newtonsoft.Json.dll
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\obj\Debug\net6.0-windows\XRayProject.imageOptionsDialog.resources
+C:\Users\ccsmu\Documents\GitHub\MultimediaXRay\multimedia-xray\XRayProject\XRayProject\obj\Debug\net6.0-windows\XRayProject.writeReportDialog.resources
