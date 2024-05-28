@@ -325,13 +325,14 @@
             this.AddImage.Font = new System.Drawing.Font("Microsoft YaHei", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AddImage.ForeColor = System.Drawing.Color.White;
             this.AddImage.Image = global::XRayProject.Properties.Resources._2661440;
-            this.AddImage.ImageAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.AddImage.Location = new System.Drawing.Point(599, 3);
+            this.AddImage.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.AddImage.Location = new System.Drawing.Point(616, 3);
             this.AddImage.Name = "AddImage";
             this.AddImage.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.AddImage.Size = new System.Drawing.Size(181, 42);
+            this.AddImage.Size = new System.Drawing.Size(161, 42);
             this.AddImage.TabIndex = 2;
             this.AddImage.Text = "Add Image";
+            this.AddImage.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.AddImage.UseVisualStyleBackColor = true;
             this.AddImage.Click += new System.EventHandler(this.AddImage_Click);
             // 
@@ -363,7 +364,7 @@
             this.PicturePanel.Controls.Add(this.pictureBox);
             this.PicturePanel.Location = new System.Drawing.Point(-4, -3);
             this.PicturePanel.Name = "PicturePanel";
-            this.PicturePanel.Size = new System.Drawing.Size(556, 556);
+            this.PicturePanel.Size = new System.Drawing.Size(561, 559);
             this.PicturePanel.TabIndex = 5;
             // 
             // ControlsGroup
@@ -384,7 +385,7 @@
             this.ControlsGroup.Controls.Add(this.InvertColorsButton);
             this.ControlsGroup.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ControlsGroup.ForeColor = System.Drawing.Color.White;
-            this.ControlsGroup.Location = new System.Drawing.Point(599, 48);
+            this.ControlsGroup.Location = new System.Drawing.Point(604, 50);
             this.ControlsGroup.Name = "ControlsGroup";
             this.ControlsGroup.Size = new System.Drawing.Size(181, 496);
             this.ControlsGroup.TabIndex = 7;
@@ -584,7 +585,7 @@
             this.MainScreenPanel.Controls.Add(this.PicturePanel);
             this.MainScreenPanel.Location = new System.Drawing.Point(3, 3);
             this.MainScreenPanel.Name = "MainScreenPanel";
-            this.MainScreenPanel.Size = new System.Drawing.Size(1425, 1027);
+            this.MainScreenPanel.Size = new System.Drawing.Size(1430, 1030);
             this.MainScreenPanel.TabIndex = 8;
             // 
             // tabControl1
@@ -595,10 +596,10 @@
             this.tabControl1.Controls.Add(this.searchTabPage);
             this.tabControl1.ImeMode = System.Windows.Forms.ImeMode.Off;
             this.tabControl1.ItemSize = new System.Drawing.Size(0, 1);
-            this.tabControl1.Location = new System.Drawing.Point(223, 43);
+            this.tabControl1.Location = new System.Drawing.Point(218, 40);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(812, 565);
+            this.tabControl1.Size = new System.Drawing.Size(817, 568);
             this.tabControl1.TabIndex = 2;
             // 
             // editingTabPage
@@ -608,7 +609,7 @@
             this.editingTabPage.Location = new System.Drawing.Point(4, 5);
             this.editingTabPage.Name = "editingTabPage";
             this.editingTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.editingTabPage.Size = new System.Drawing.Size(804, 556);
+            this.editingTabPage.Size = new System.Drawing.Size(809, 559);
             this.editingTabPage.TabIndex = 0;
             this.editingTabPage.Text = "Coloring";
             // 
@@ -619,7 +620,7 @@
             this.comparisonTabPage.Location = new System.Drawing.Point(4, 5);
             this.comparisonTabPage.Name = "comparisonTabPage";
             this.comparisonTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.comparisonTabPage.Size = new System.Drawing.Size(804, 556);
+            this.comparisonTabPage.Size = new System.Drawing.Size(809, 559);
             this.comparisonTabPage.TabIndex = 1;
             this.comparisonTabPage.Text = "Comparing";
             // 
@@ -633,7 +634,7 @@
             this.comparisonPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.comparisonPanel.Location = new System.Drawing.Point(3, 3);
             this.comparisonPanel.Name = "comparisonPanel";
-            this.comparisonPanel.Size = new System.Drawing.Size(798, 550);
+            this.comparisonPanel.Size = new System.Drawing.Size(803, 553);
             this.comparisonPanel.TabIndex = 12;
             // 
             // AfterLabel
@@ -642,7 +643,7 @@
             this.AfterLabel.AutoSize = true;
             this.AfterLabel.Font = new System.Drawing.Font("Microsoft YaHei", 14F, System.Drawing.FontStyle.Bold);
             this.AfterLabel.ForeColor = System.Drawing.Color.White;
-            this.AfterLabel.Location = new System.Drawing.Point(580, 35);
+            this.AfterLabel.Location = new System.Drawing.Point(585, 35);
             this.AfterLabel.Name = "AfterLabel";
             this.AfterLabel.Size = new System.Drawing.Size(61, 26);
             this.AfterLabel.TabIndex = 10;
@@ -665,7 +666,7 @@
             this.ComparePanel2.BackColor = System.Drawing.Color.Transparent;
             this.ComparePanel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.ComparePanel2.Controls.Add(this.comparePictureBox2);
-            this.ComparePanel2.Location = new System.Drawing.Point(432, 67);
+            this.ComparePanel2.Location = new System.Drawing.Point(437, 67);
             this.ComparePanel2.Name = "ComparePanel2";
             this.ComparePanel2.Size = new System.Drawing.Size(350, 350);
             this.ComparePanel2.TabIndex = 6;
@@ -719,7 +720,7 @@
             this.CompareButton.Location = new System.Drawing.Point(336, 467);
             this.CompareButton.Name = "CompareButton";
             this.CompareButton.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.CompareButton.Size = new System.Drawing.Size(129, 43);
+            this.CompareButton.Size = new System.Drawing.Size(134, 46);
             this.CompareButton.TabIndex = 8;
             this.CompareButton.Text = "Compare";
             this.CompareButton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -736,7 +737,7 @@
             this.searchTabPage.Location = new System.Drawing.Point(4, 5);
             this.searchTabPage.Name = "searchTabPage";
             this.searchTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.searchTabPage.Size = new System.Drawing.Size(804, 556);
+            this.searchTabPage.Size = new System.Drawing.Size(809, 559);
             this.searchTabPage.TabIndex = 2;
             this.searchTabPage.Text = "tabPage3";
             // 
