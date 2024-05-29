@@ -12,8 +12,8 @@
       }
     ],
     "additionalProbingPaths": [
-      "C:\\Users\\ccsmu\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\ccsmu\\.nuget\\packages"
+      "C:\\Users\\Kosai\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\Kosai\\.nuget\\packages"
     ],
     "configProperties": {
       "Microsoft.NETCore.DotNetHostPolicy.SetAppPaths": true
