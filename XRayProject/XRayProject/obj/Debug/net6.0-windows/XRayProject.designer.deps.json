@@ -14,6 +14,14 @@
           }
         }
       },
+      "BouncyCastle.Cryptography/2.2.1": {
+        "runtime": {
+          "lib/net6.0/BouncyCastle.Cryptography.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.2.1.47552"
+          }
+        }
+      },
       "Emgu.CV/4.9.0.5494": {
         "dependencies": {
           "System.Drawing.Primitives": "4.3.0",
@@ -265,6 +273,37 @@
           }
         }
       },
+      "itext.bouncy-castle-adapter/8.0.4": {
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.2.1",
+          "itext.commons": "8.0.4"
+        },
+        "runtime": {
+          "lib/netstandard2.0/itext.bouncy-castle-adapter.dll": {
+            "assemblyVersion": "8.0.4.0",
+            "fileVersion": "8.0.4.0"
+          }
+        }
+      },
+      "itext.bouncy-castle-fips-adapter/8.0.4": {
+        "dependencies": {
+          "itext.commons": "8.0.4"
+        },
+        "runtime": {
+          "lib/netstandard2.0/bc-fips-1.0.2.dll": {
+            "assemblyVersion": "1.0.2.0",
+            "fileVersion": "1.0.2.0"
+          },
+          "lib/netstandard2.0/bcpkix-fips-1.0.2.dll": {
+            "assemblyVersion": "1.0.2.0",
+            "fileVersion": "1.0.23058.1"
+          },
+          "lib/netstandard2.0/itext.bouncy-castle-fips-adapter.dll": {
+            "assemblyVersion": "8.0.4.0",
+            "fileVersion": "8.0.4.0"
+          }
+        }
+      },
       "itext.commons/8.0.4": {
         "dependencies": {
           "Microsoft.Extensions.Logging": "5.0.0",
@@ -275,6 +314,21 @@
             "assemblyVersion": "8.0.4.0",
             "fileVersion": "8.0.4.0"
           }
+        }
+      },
+      "itext7/8.0.4": {
+        "dependencies": {
+          "itext": "8.0.4"
+        }
+      },
+      "itext7.bouncy-castle-adapter/8.0.4": {
+        "dependencies": {
+          "itext.bouncy-castle-adapter": "8.0.4"
+        }
+      },
+      "itext7.bouncy-castle-fips-adapter/8.0.4": {
+        "dependencies": {
+          "itext.bouncy-castle-fips-adapter": "8.0.4"
         }
       },
       "iTextSharp/5.5.13.3": {
@@ -1508,6 +1562,13 @@
       "path": "bouncycastle/1.8.9",
       "hashPath": "bouncycastle.1.8.9.nupkg.sha512"
     },
+    "BouncyCastle.Cryptography/2.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-A6Zr52zVqJKt18ZBsTnX0qhG0kwIQftVAjLmszmkiR/trSp8H+xj1gUOzk7XHwaKgyREMSV1v9XaKrBUeIOdvQ==",
+      "path": "bouncycastle.cryptography/2.2.1",
+      "hashPath": "bouncycastle.cryptography.2.2.1.nupkg.sha512"
+    },
     "Emgu.CV/4.9.0.5494": {
       "type": "package",
       "serviceable": true,
@@ -1550,12 +1611,47 @@
       "path": "itext/8.0.4",
       "hashPath": "itext.8.0.4.nupkg.sha512"
     },
+    "itext.bouncy-castle-adapter/8.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-uNc3tEfF/4+gNfNBlIuy4zTsrtAy/un+DZzXJeDODM4o9kNTawBQ7AeChfjMKg9C9aNMa3kky8LeTkbXo0LOFQ==",
+      "path": "itext.bouncy-castle-adapter/8.0.4",
+      "hashPath": "itext.bouncy-castle-adapter.8.0.4.nupkg.sha512"
+    },
+    "itext.bouncy-castle-fips-adapter/8.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-9MbXvebKrWVSLqD6pn9tR1mf+vndkyjKqlbs6erc6t3c/XIriAPZJii1DvOqKFqPrOiXd4BzLAoPc7K/r8nzIQ==",
+      "path": "itext.bouncy-castle-fips-adapter/8.0.4",
+      "hashPath": "itext.bouncy-castle-fips-adapter.8.0.4.nupkg.sha512"
+    },
     "itext.commons/8.0.4": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-+76EQpGCj1gw17/zD6DaFumWXj9S+ko40wxNny+/3nW7PmrMZd6R8NJHvE1HVHo0xr2Ibx1JL71REYjIYTKFCQ==",
       "path": "itext.commons/8.0.4",
       "hashPath": "itext.commons.8.0.4.nupkg.sha512"
+    },
+    "itext7/8.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-J+eaLBqCSXbk4DPGuuKZPcs02cH7De6xGZ312o87d21MNgSmAQQikDVw5OpcdMiA0GW/YT/VXRjU5cLPa6sh9A==",
+      "path": "itext7/8.0.4",
+      "hashPath": "itext7.8.0.4.nupkg.sha512"
+    },
+    "itext7.bouncy-castle-adapter/8.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-i+VSf2O2sCRW/SQv4KrOK6X7asfPLzxCMBPCsiDA6xHkOYYnoRYReCVcOmNflZiKT9X/KU8TqdmSc2wEcMSyOg==",
+      "path": "itext7.bouncy-castle-adapter/8.0.4",
+      "hashPath": "itext7.bouncy-castle-adapter.8.0.4.nupkg.sha512"
+    },
+    "itext7.bouncy-castle-fips-adapter/8.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-x56LcZjBzNdnq46Wu7L9RsDZb8pvoGKcTBVGqoetMJFJVIByJ6BX1wTR/5lF/kWYTn89NVioyMFgDfwENbjrFg==",
+      "path": "itext7.bouncy-castle-fips-adapter/8.0.4",
+      "hashPath": "itext7.bouncy-castle-fips-adapter.8.0.4.nupkg.sha512"
     },
     "iTextSharp/5.5.13.3": {
       "type": "package",
