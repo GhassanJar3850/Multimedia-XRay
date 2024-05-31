@@ -5,12 +5,14 @@ using iText.Layout;
 using iText.Layout.Element;
 using System.Collections;
 using System.Diagnostics;
+using System.Windows.Forms;
 using XRayProject.Properties;
 using Color = System.Drawing.Color;
 using Image = System.Drawing.Image;
 
 namespace XRayProject {
     public partial class Form2 : Form {
+
         #region UI Related Variables
         private const int cGrip = 16;
         private const int cCaption = 32;
@@ -29,27 +31,22 @@ namespace XRayProject {
         private bool isMouseDown = false;
         private int currentRectangleIndex = -1;
         private int currentColorMapIndex = 0;
-        private int currentFilterIndex = 0;
         private int IndicesOffset = 0;
         private int sortColumn = -1;
         private bool sortAscending = true;
+        private bool useMultiColorMaps = false;
+        private bool applyFilter = false;
         #endregion
 
         #region Color Maps
         private List<Color[]> colorMaps = new List<Color[]>()
         {
-              new Color[] { Color.Transparent, Color.Transparent, Color.Transparent }, // None
-              //new Color[] { Color.Red, Color.Green, Color.Blue }, //RGB
-              //new Color[] { Color.Cyan,Color.Magenta,Color.Yellow}, //CMY
-              //new Color[] { Color.Orange, Color.Purple, Color.Teal}, // OPT
-              //new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue}, //OTHER
-
-              new Color[] { Color.Transparent, Color.Transparent,Color.Red },
-              new Color[] { Color.Transparent, Color.Transparent,Color.Blue},
-              new Color[] { Color.Transparent, Color.Transparent,Color.Green},
-              new Color[] { Color.Transparent, Color.Transparent,Color.Magenta},
-
+              new Color[] { Color.Red, Color.Green, Color.Blue }, //RGB
+              new Color[] { Color.Cyan,Color.Magenta,Color.Yellow}, //CMY
+              new Color[] { Color.Orange, Color.Purple, Color.Teal}, // OPT
+              new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue}, //OTHER
         };
+        private Color[] singleColorMap = new Color[] { Color.Transparent, Color.Transparent, Color.Red };
         #endregion
 
         #region Form Loading
@@ -62,14 +59,13 @@ namespace XRayProject {
             this.DragEnter += new DragEventHandler(pictureBox_DragEnter!);
             this.DragDrop += new DragEventHandler(pictureBox_DragDrop!);
             ColorMapComboBox.SelectedIndex = 0;
-            FilterSelect.SelectedIndex = 0;
             CMThreshold.Value = 25;
+            singleColorMap[2] = Color.Transparent;
+            PickColorButton.BackColor = Color.Transparent;
         }
 
         private void Form2_Load(object sender, EventArgs e) {
-
             txtDirectory.Text = "C:\\Users\\ccsmu\\Desktop\\Container\\Multimedia";
-
         }
         #endregion
 
@@ -223,10 +219,6 @@ namespace XRayProject {
             currentColorMapIndex = ColorMapComboBox.SelectedIndex;
             pictureBox.Invalidate();
         }
-        private void FilterSelect_SelectedIndexChanged(object sender, EventArgs e) {
-            currentFilterIndex = FilterSelect.SelectedIndex;
-            pictureBox.Invalidate();
-        }
         private void InvertColorsButton_CheckedChanged(object sender, EventArgs e) {
             if (InvertColorsButton.Checked) {
                 IndicesOffset = 2;
@@ -268,6 +260,26 @@ namespace XRayProject {
             UndoButton.Image = selectedRegions.Count == 0 ? Resources.undoGreyedOut : Resources.undo;
             RedoButton.Image = deletedSelectedRegions.Count == 0 ? Resources.redoGreyedOut : Resources.redo;
         }
+        private void PickColorButtonClick(object sender, EventArgs e) {
+            ColorDialog colorDialog = new ColorDialog();
+            colorDialog.ShowDialog();
+
+            colorDialog.Color = colorDialog.Color == Color.White ? Color.Transparent : colorDialog.Color;
+
+            singleColorMap[2] = colorDialog.Color;
+            PickColorButton.BackColor = colorDialog.Color;
+            pictureBox.Invalidate();
+        }
+
+        private void useMultiColorMapsCheckBox_CheckedChanged(object sender, EventArgs e) {
+            useMultiColorMaps = useMultiColorMapCheckBox.Checked;
+            pictureBox.Invalidate();
+        }
+
+        private void ApplyFilterCheckBox_CheckedChanged(object sender, EventArgs e) {
+            applyFilter = ApplyFilterCheckBox.Checked;
+            pictureBox.Invalidate();
+        }
         #endregion
 
         #region Drawing Implementation
@@ -297,7 +309,7 @@ namespace XRayProject {
         private void pictureBox_Paint(object sender, PaintEventArgs e) {
             ChangeRedoUndoButtonColorsBasedOnState();
             if (pictureBox.Image != null) {
-                if (currentFilterIndex != 0) {
+                if (applyFilter && singleColorMap[2] != Color.Transparent) {
                     Bitmap bitmap = (Bitmap)pictureBox.Image;
 
                     // Calculate the scaling factors
@@ -309,7 +321,7 @@ namespace XRayProject {
                             int imageY = (int)(y * scaleY);
                             if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height) {
                                 Color currentColor = bitmap.GetPixel(imageX, imageY);
-                                Color mappedColor = MapColor(currentColor.GetBrightness(), 0.5f, true);
+                                Color mappedColor = MapColor(currentColor.GetBrightness(), 0.5f);
                                 Brush brush = new SolidBrush(mappedColor);
                                 e.Graphics.FillRectangle(brush, x, y, 1, 1);
                                 brush.Dispose();
@@ -358,7 +370,7 @@ namespace XRayProject {
                     else if (averageBrightness < 0.35) {
                         MedicalState.Text = "Medical State:\n Healthy";// + averageBrightness.ToString();
                     }
-                    if (currentColorMapIndex != 0) {
+                    if (singleColorMap[2] != Color.Transparent || useMultiColorMaps) {
                         // Map colors based on average brightness using interpolation
                         for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++) {
                             for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++) {
@@ -374,7 +386,6 @@ namespace XRayProject {
                                 }
                             }
                         }
-
                     }
                 }
             }
@@ -383,12 +394,12 @@ namespace XRayProject {
         #endregion
 
         #region Color Mapping Logic
-        private Color MapColor(double brightness, double averageBrightness, bool isFilter = false) {
+        private Color MapColor(double brightness, double averageBrightness) {
 
             // Spectrum
-            Color lowColor = colorMaps[!isFilter ? currentColorMapIndex : currentFilterIndex][Math.Abs(IndicesOffset - 2)];
-            Color mediumColor = colorMaps[!isFilter ? currentColorMapIndex : currentFilterIndex][Math.Abs(IndicesOffset - 1)];
-            Color highColor = colorMaps[!isFilter ? currentColorMapIndex : currentFilterIndex][Math.Abs(IndicesOffset - 0)];
+            Color lowColor = useMultiColorMaps ? colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 2)] : singleColorMap[2];
+            Color mediumColor = useMultiColorMaps ? colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 1)] : singleColorMap[1];
+            Color highColor = useMultiColorMaps ? colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 0)] : singleColorMap[0];
 
             double percentageDifferenceFromAverage = (double)CMThreshold.Value / 100;
             double highThreshold = averageBrightness * (1 + percentageDifferenceFromAverage);
@@ -489,10 +500,15 @@ namespace XRayProject {
         }
 
         private void ExportPDFButton_Click(object sender, EventArgs e) {
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
-            if (saveFileDialog.ShowDialog() == DialogResult.OK) {
-                ExportToPdf(saveFileDialog.FileName);
+            if (pictureBox.Image != null && selectedRegions.Count != 0 && textOnImageDialog.Text!=null && reportDialog.ReportText!=null) {
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+                if (saveFileDialog.ShowDialog() == DialogResult.OK) {
+                    ExportToPdf(saveFileDialog.FileName);
+                }
+            }
+            else {
+                MessageBox.Show("You must add an Xray Image and select infected regions and write a medical report before exporting to PDF.");
             }
         }
         #endregion
@@ -760,6 +776,11 @@ namespace XRayProject {
                 return returnVal;
             }
         }
+
+
+        #endregion
+
+        #region Apply Fourier
 
         #endregion
     }

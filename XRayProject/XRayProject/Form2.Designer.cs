@@ -43,9 +43,11 @@
             this.pictureBox = new System.Windows.Forms.PictureBox();
             this.PicturePanel = new System.Windows.Forms.Panel();
             this.ControlsGroup = new System.Windows.Forms.GroupBox();
+            this.ApplyFilterCheckBox = new System.Windows.Forms.CheckBox();
+            this.useMultiColorMapCheckBox = new System.Windows.Forms.CheckBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.PickColorButton = new System.Windows.Forms.Button();
             this.MedicalState = new System.Windows.Forms.Label();
-            this.FilterText = new System.Windows.Forms.Label();
-            this.FilterSelect = new System.Windows.Forms.ComboBox();
             this.UndoButton = new System.Windows.Forms.PictureBox();
             this.AddNoteButton = new System.Windows.Forms.PictureBox();
             this.AddVoiceRecordButton = new System.Windows.Forms.PictureBox();
@@ -76,6 +78,7 @@
             this.btnSearch = new System.Windows.Forms.Button();
             this.txtQuery = new System.Windows.Forms.TextBox();
             this.txtDirectory = new System.Windows.Forms.TextBox();
+            this.colorDialog1 = new System.Windows.Forms.ColorDialog();
             this.TopBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DrawerButton)).BeginInit();
             this.Drawer.SuspendLayout();
@@ -326,10 +329,10 @@
             this.AddImage.ForeColor = System.Drawing.Color.White;
             this.AddImage.Image = global::XRayProject.Properties.Resources._2661440;
             this.AddImage.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.AddImage.Location = new System.Drawing.Point(616, 3);
+            this.AddImage.Location = new System.Drawing.Point(603, 7);
             this.AddImage.Name = "AddImage";
             this.AddImage.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.AddImage.Size = new System.Drawing.Size(161, 42);
+            this.AddImage.Size = new System.Drawing.Size(153, 42);
             this.AddImage.TabIndex = 2;
             this.AddImage.Text = "Add Image";
             this.AddImage.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -339,11 +342,12 @@
             // pictureBox
             // 
             this.pictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox.Image = global::XRayProject.Properties.Resources.imagePlaceHolder;
             this.pictureBox.InitialImage = global::XRayProject.Properties.Resources.imagePlaceHolder;
             this.pictureBox.Location = new System.Drawing.Point(0, 0);
             this.pictureBox.Name = "pictureBox";
-            this.pictureBox.Size = new System.Drawing.Size(556, 556);
+            this.pictureBox.Size = new System.Drawing.Size(559, 559);
             this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox.TabIndex = 4;
             this.pictureBox.TabStop = false;
@@ -363,15 +367,17 @@
             this.PicturePanel.Controls.Add(this.pictureBox);
             this.PicturePanel.Location = new System.Drawing.Point(-4, -3);
             this.PicturePanel.Name = "PicturePanel";
-            this.PicturePanel.Size = new System.Drawing.Size(561, 559);
+            this.PicturePanel.Size = new System.Drawing.Size(559, 559);
             this.PicturePanel.TabIndex = 5;
             // 
             // ControlsGroup
             // 
             this.ControlsGroup.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.ControlsGroup.Controls.Add(this.ApplyFilterCheckBox);
+            this.ControlsGroup.Controls.Add(this.useMultiColorMapCheckBox);
+            this.ControlsGroup.Controls.Add(this.label1);
+            this.ControlsGroup.Controls.Add(this.PickColorButton);
             this.ControlsGroup.Controls.Add(this.MedicalState);
-            this.ControlsGroup.Controls.Add(this.FilterText);
-            this.ControlsGroup.Controls.Add(this.FilterSelect);
             this.ControlsGroup.Controls.Add(this.UndoButton);
             this.ControlsGroup.Controls.Add(this.AddNoteButton);
             this.ControlsGroup.Controls.Add(this.AddVoiceRecordButton);
@@ -384,60 +390,84 @@
             this.ControlsGroup.Controls.Add(this.InvertColorsButton);
             this.ControlsGroup.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ControlsGroup.ForeColor = System.Drawing.Color.White;
-            this.ControlsGroup.Location = new System.Drawing.Point(604, 50);
+            this.ControlsGroup.Location = new System.Drawing.Point(576, 52);
             this.ControlsGroup.Name = "ControlsGroup";
-            this.ControlsGroup.Size = new System.Drawing.Size(181, 496);
+            this.ControlsGroup.Size = new System.Drawing.Size(211, 496);
             this.ControlsGroup.TabIndex = 7;
             this.ControlsGroup.TabStop = false;
             this.ControlsGroup.Text = "Options";
             // 
+            // ApplyFilterCheckBox
+            // 
+            this.ApplyFilterCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.ApplyFilterCheckBox.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.ApplyFilterCheckBox.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.ApplyFilterCheckBox.ForeColor = System.Drawing.Color.White;
+            this.ApplyFilterCheckBox.Location = new System.Drawing.Point(13, 177);
+            this.ApplyFilterCheckBox.Name = "ApplyFilterCheckBox";
+            this.ApplyFilterCheckBox.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.ApplyFilterCheckBox.Size = new System.Drawing.Size(168, 21);
+            this.ApplyFilterCheckBox.TabIndex = 21;
+            this.ApplyFilterCheckBox.Text = "Apply Filter";
+            this.ApplyFilterCheckBox.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.ApplyFilterCheckBox.UseVisualStyleBackColor = true;
+            this.ApplyFilterCheckBox.CheckedChanged += new System.EventHandler(this.ApplyFilterCheckBox_CheckedChanged);
+            // 
+            // useMultiColorMapCheckBox
+            // 
+            this.useMultiColorMapCheckBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.useMultiColorMapCheckBox.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.useMultiColorMapCheckBox.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.useMultiColorMapCheckBox.ForeColor = System.Drawing.Color.White;
+            this.useMultiColorMapCheckBox.Location = new System.Drawing.Point(13, 109);
+            this.useMultiColorMapCheckBox.Name = "useMultiColorMapCheckBox";
+            this.useMultiColorMapCheckBox.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.useMultiColorMapCheckBox.Size = new System.Drawing.Size(168, 21);
+            this.useMultiColorMapCheckBox.TabIndex = 20;
+            this.useMultiColorMapCheckBox.Text = "Use Multi-Color Map";
+            this.useMultiColorMapCheckBox.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.useMultiColorMapCheckBox.UseVisualStyleBackColor = true;
+            this.useMultiColorMapCheckBox.CheckedChanged += new System.EventHandler(this.useMultiColorMapsCheckBox_CheckedChanged);
+            // 
+            // label1
+            // 
+            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(13, 78);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(40, 17);
+            this.label1.TabIndex = 19;
+            this.label1.Text = "Color";
+            // 
+            // PickColorButton
+            // 
+            this.PickColorButton.BackColor = System.Drawing.Color.Red;
+            this.PickColorButton.FlatAppearance.BorderSize = 2;
+            this.PickColorButton.ForeColor = System.Drawing.Color.White;
+            this.PickColorButton.Location = new System.Drawing.Point(160, 72);
+            this.PickColorButton.Name = "PickColorButton";
+            this.PickColorButton.Size = new System.Drawing.Size(27, 27);
+            this.PickColorButton.TabIndex = 9;
+            this.PickColorButton.UseVisualStyleBackColor = false;
+            this.PickColorButton.Click += new System.EventHandler(this.PickColorButtonClick);
+            // 
             // MedicalState
             // 
             this.MedicalState.AutoSize = true;
-            this.MedicalState.Location = new System.Drawing.Point(12, 349);
+            this.MedicalState.Location = new System.Drawing.Point(11, 349);
             this.MedicalState.Name = "MedicalState";
             this.MedicalState.Size = new System.Drawing.Size(94, 17);
             this.MedicalState.TabIndex = 9;
             this.MedicalState.Text = "Medical State: ";
-            // 
-            // FilterText
-            // 
-            this.FilterText.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.FilterText.AutoSize = true;
-            this.FilterText.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
-            this.FilterText.ForeColor = System.Drawing.Color.White;
-            this.FilterText.Location = new System.Drawing.Point(12, 111);
-            this.FilterText.Name = "FilterText";
-            this.FilterText.Size = new System.Drawing.Size(36, 17);
-            this.FilterText.TabIndex = 17;
-            this.FilterText.Text = "Filter";
-            // 
-            // FilterSelect
-            // 
-            this.FilterSelect.AllowDrop = true;
-            this.FilterSelect.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.FilterSelect.BackColor = System.Drawing.SystemColors.ButtonFace;
-            this.FilterSelect.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.FilterSelect.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(24)))), ((int)(((byte)(29)))));
-            this.FilterSelect.FormattingEnabled = true;
-            this.FilterSelect.Items.AddRange(new object[] {
-            "None",
-            "Red ",
-            "Blue",
-            "Green ",
-            "Magenta"});
-            this.FilterSelect.Location = new System.Drawing.Point(92, 107);
-            this.FilterSelect.Name = "FilterSelect";
-            this.FilterSelect.Size = new System.Drawing.Size(81, 25);
-            this.FilterSelect.TabIndex = 16;
-            this.FilterSelect.SelectedIndexChanged += new System.EventHandler(this.FilterSelect_SelectedIndexChanged);
             // 
             // UndoButton
             // 
             this.UndoButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.UndoButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.UndoButton.Image = global::XRayProject.Properties.Resources.undo;
-            this.UndoButton.Location = new System.Drawing.Point(47, 23);
+            this.UndoButton.Location = new System.Drawing.Point(62, 23);
             this.UndoButton.Name = "UndoButton";
             this.UndoButton.Size = new System.Drawing.Size(32, 32);
             this.UndoButton.TabIndex = 11;
@@ -449,7 +479,7 @@
             this.AddNoteButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.AddNoteButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.AddNoteButton.Image = global::XRayProject.Properties.Resources.note;
-            this.AddNoteButton.Location = new System.Drawing.Point(26, 445);
+            this.AddNoteButton.Location = new System.Drawing.Point(41, 445);
             this.AddNoteButton.Name = "AddNoteButton";
             this.AddNoteButton.Size = new System.Drawing.Size(32, 32);
             this.AddNoteButton.TabIndex = 13;
@@ -461,7 +491,7 @@
             this.AddVoiceRecordButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.AddVoiceRecordButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.AddVoiceRecordButton.Image = global::XRayProject.Properties.Resources.voiceRecord;
-            this.AddVoiceRecordButton.Location = new System.Drawing.Point(76, 445);
+            this.AddVoiceRecordButton.Location = new System.Drawing.Point(91, 445);
             this.AddVoiceRecordButton.Name = "AddVoiceRecordButton";
             this.AddVoiceRecordButton.Size = new System.Drawing.Size(32, 32);
             this.AddVoiceRecordButton.TabIndex = 14;
@@ -472,7 +502,7 @@
             this.ReportButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.ReportButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.ReportButton.Image = global::XRayProject.Properties.Resources.report1;
-            this.ReportButton.Location = new System.Drawing.Point(124, 445);
+            this.ReportButton.Location = new System.Drawing.Point(139, 445);
             this.ReportButton.Name = "ReportButton";
             this.ReportButton.Size = new System.Drawing.Size(32, 32);
             this.ReportButton.TabIndex = 15;
@@ -484,7 +514,7 @@
             this.RedoButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.RedoButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.RedoButton.Image = global::XRayProject.Properties.Resources.redo;
-            this.RedoButton.Location = new System.Drawing.Point(106, 23);
+            this.RedoButton.Location = new System.Drawing.Point(121, 23);
             this.RedoButton.Name = "RedoButton";
             this.RedoButton.Size = new System.Drawing.Size(32, 32);
             this.RedoButton.TabIndex = 12;
@@ -497,11 +527,11 @@
             this.ColorMapTitle.AutoSize = true;
             this.ColorMapTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ColorMapTitle.ForeColor = System.Drawing.Color.White;
-            this.ColorMapTitle.Location = new System.Drawing.Point(12, 73);
+            this.ColorMapTitle.Location = new System.Drawing.Point(13, 211);
             this.ColorMapTitle.Name = "ColorMapTitle";
-            this.ColorMapTitle.Size = new System.Drawing.Size(71, 17);
+            this.ColorMapTitle.Size = new System.Drawing.Size(105, 17);
             this.ColorMapTitle.TabIndex = 10;
-            this.ColorMapTitle.Text = "Color Map";
+            this.ColorMapTitle.Text = "Multi-Color Map";
             // 
             // ColorMapComboBox
             // 
@@ -512,14 +542,13 @@
             this.ColorMapComboBox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(24)))), ((int)(((byte)(29)))));
             this.ColorMapComboBox.FormattingEnabled = true;
             this.ColorMapComboBox.Items.AddRange(new object[] {
-            "None",
-            "Red ",
-            "Blue",
-            "Green ",
-            "Magenta"});
-            this.ColorMapComboBox.Location = new System.Drawing.Point(92, 69);
+            "RGB",
+            "CMY",
+            "OPT",
+            "OTHER"});
+            this.ColorMapComboBox.Location = new System.Drawing.Point(146, 207);
             this.ColorMapComboBox.Name = "ColorMapComboBox";
-            this.ColorMapComboBox.Size = new System.Drawing.Size(81, 25);
+            this.ColorMapComboBox.Size = new System.Drawing.Size(56, 25);
             this.ColorMapComboBox.TabIndex = 6;
             this.ColorMapComboBox.SelectedIndexChanged += new System.EventHandler(this.ColorMapComboBox_SelectedIndexChanged);
             // 
@@ -528,14 +557,14 @@
             this.CMThreshold.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.CMThreshold.BackColor = System.Drawing.Color.White;
             this.CMThreshold.Font = new System.Drawing.Font("Microsoft YaHei", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CMThreshold.Location = new System.Drawing.Point(92, 146);
+            this.CMThreshold.Location = new System.Drawing.Point(146, 240);
             this.CMThreshold.Maximum = new decimal(new int[] {
             99,
             0,
             0,
             0});
             this.CMThreshold.Name = "CMThreshold";
-            this.CMThreshold.Size = new System.Drawing.Size(81, 23);
+            this.CMThreshold.Size = new System.Drawing.Size(56, 23);
             this.CMThreshold.TabIndex = 8;
             this.CMThreshold.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.CMThreshold.ValueChanged += new System.EventHandler(this.CMThreshold_ValueChanged);
@@ -546,7 +575,7 @@
             this.ThresholdTitle.AutoSize = true;
             this.ThresholdTitle.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.ThresholdTitle.ForeColor = System.Drawing.Color.White;
-            this.ThresholdTitle.Location = new System.Drawing.Point(12, 150);
+            this.ThresholdTitle.Location = new System.Drawing.Point(13, 244);
             this.ThresholdTitle.Name = "ThresholdTitle";
             this.ThresholdTitle.Size = new System.Drawing.Size(66, 17);
             this.ThresholdTitle.TabIndex = 9;
@@ -555,17 +584,16 @@
             // InvertColorsButton
             // 
             this.InvertColorsButton.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.InvertColorsButton.AutoSize = true;
             this.InvertColorsButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.InvertColorsButton.Font = new System.Drawing.Font("Microsoft YaHei", 9F);
             this.InvertColorsButton.ForeColor = System.Drawing.Color.White;
-            this.InvertColorsButton.Location = new System.Drawing.Point(12, 185);
+            this.InvertColorsButton.Location = new System.Drawing.Point(13, 143);
             this.InvertColorsButton.Name = "InvertColorsButton";
             this.InvertColorsButton.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.InvertColorsButton.Size = new System.Drawing.Size(102, 21);
+            this.InvertColorsButton.Size = new System.Drawing.Size(168, 21);
             this.InvertColorsButton.TabIndex = 7;
             this.InvertColorsButton.Text = "Invert Colors";
-            this.InvertColorsButton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.InvertColorsButton.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.InvertColorsButton.UseVisualStyleBackColor = true;
             this.InvertColorsButton.CheckedChanged += new System.EventHandler(this.InvertColorsButton_CheckedChanged);
             // 
@@ -589,6 +617,9 @@
             // 
             // tabControl1
             // 
+            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControl1.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
             this.tabControl1.Controls.Add(this.editingTabPage);
             this.tabControl1.Controls.Add(this.comparisonTabPage);
@@ -899,8 +930,6 @@
         private PictureBox ReportButton;
         private Panel Search;
         private Button SearchTab;
-        private Label FilterText;
-        private ComboBox FilterSelect;
         private TabControl tabControl1;
         private TabPage editingTabPage;
         private TabPage comparisonTabPage;
@@ -924,5 +953,10 @@
         private Button selectDirectoryButton;
         private Panel ExportPDF;
         private Button ExportPDFButton;
+        private Button PickColorButton;
+        private Label label1;
+        private CheckBox useMultiColorMapCheckBox;
+        private ColorDialog colorDialog1;
+        private CheckBox ApplyFilterCheckBox;
     }
 }
