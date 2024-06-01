@@ -59,9 +59,17 @@
               "target": "Package",
               "version": "[3.8.0.5, )"
             },
+            "SharpCompress": {
+              "target": "Package",
+              "version": "[0.37.2, )"
+            },
             "System.Drawing.Common": {
               "target": "Package",
               "version": "[8.0.4, )"
+            },
+            "Xamarin.Essentials": {
+              "target": "Package",
+              "version": "[1.8.1, )"
             },
             "iTextSharp": {
               "target": "Package",

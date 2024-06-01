@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace XRayProject
+namespace XRayProject.Shapes
 {
     internal class Ellipse
     {
@@ -22,9 +22,9 @@ namespace XRayProject
         public int Y { get => location.Y; }
 
         public Ellipse() { }
-        public Ellipse(int x,int y,int width,int height)
+        public Ellipse(int x, int y, int width, int height)
         {
-            this.location = new Point(x, y);
+            location = new Point(x, y);
             this.width = width;
             this.height = height;
         }

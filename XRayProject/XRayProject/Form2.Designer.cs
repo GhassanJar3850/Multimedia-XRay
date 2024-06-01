@@ -41,26 +41,32 @@
             SavingButton = new Button();
             ExportPDF = new Panel();
             ExportPDFButton = new Button();
+            panel1 = new Panel();
+            CompressButton = new Button();
             AddImage = new Button();
             pictureBox = new PictureBox();
             PicturePanel = new Panel();
-            button1 = new Button();
+            CropButton = new Button();
             ControlsGroup = new GroupBox();
-            label1 = new Label();
-            ShapeComboBox = new ComboBox();
-            MedicalState = new Label();
-            FilterText = new Label();
-            FilterSelect = new ComboBox();
-            UndoButton = new PictureBox();
-            AddNoteButton = new PictureBox();
-            AddVoiceRecordButton = new PictureBox();
-            ReportButton = new PictureBox();
-            RedoButton = new PictureBox();
+            ApplyFilterCheckBox = new CheckBox();
+            useMultiColorMapCheckBox = new CheckBox();
+            label2 = new Label();
+            PickColorButton = new Button();
             ColorMapTitle = new Label();
             ColorMapComboBox = new ComboBox();
             CMThreshold = new NumericUpDown();
             ThresholdTitle = new Label();
             InvertColorsButton = new CheckBox();
+            PlayButton = new PictureBox();
+            UnCrop = new Button();
+            label1 = new Label();
+            ShapeComboBox = new ComboBox();
+            MedicalState = new Label();
+            UndoButton = new PictureBox();
+            AddNoteButton = new PictureBox();
+            AddVoiceRecordButton = new PictureBox();
+            ReportButton = new PictureBox();
+            RedoButton = new PictureBox();
             drawerAnimationTimer = new System.Windows.Forms.Timer(components);
             MainScreenPanel = new Panel();
             tabControl1 = new TabControl();
@@ -81,6 +87,8 @@
             btnSearch = new Button();
             txtQuery = new TextBox();
             txtDirectory = new TextBox();
+            panel2 = new Panel();
+            ShareButton = new Button();
             TopBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DrawerButton).BeginInit();
             Drawer.SuspendLayout();
@@ -89,15 +97,17 @@
             Search.SuspendLayout();
             Saving.SuspendLayout();
             ExportPDF.SuspendLayout();
+            panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             PicturePanel.SuspendLayout();
             ControlsGroup.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)CMThreshold).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)PlayButton).BeginInit();
             ((System.ComponentModel.ISupportInitialize)UndoButton).BeginInit();
             ((System.ComponentModel.ISupportInitialize)AddNoteButton).BeginInit();
             ((System.ComponentModel.ISupportInitialize)AddVoiceRecordButton).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ReportButton).BeginInit();
             ((System.ComponentModel.ISupportInitialize)RedoButton).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)CMThreshold).BeginInit();
             MainScreenPanel.SuspendLayout();
             tabControl1.SuspendLayout();
             editingTabPage.SuspendLayout();
@@ -108,6 +118,7 @@
             ComparePanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)comparePictureBox1).BeginInit();
             searchTabPage.SuspendLayout();
+            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // TopBar
@@ -182,10 +193,12 @@
             Drawer.Controls.Add(Search);
             Drawer.Controls.Add(Saving);
             Drawer.Controls.Add(ExportPDF);
+            Drawer.Controls.Add(panel1);
+            Drawer.Controls.Add(panel2);
             Drawer.Location = new Point(0, 43);
             Drawer.Name = "Drawer";
             Drawer.Padding = new Padding(0, 1, 0, 0);
-            Drawer.Size = new Size(220, 565);
+            Drawer.Size = new Size(220, 655);
             Drawer.TabIndex = 1;
             // 
             // Editing
@@ -309,7 +322,7 @@
             ExportPDFButton.ForeColor = Color.White;
             ExportPDFButton.Image = Properties.Resources.pdfIcon;
             ExportPDFButton.ImageAlign = ContentAlignment.MiddleLeft;
-            ExportPDFButton.Location = new Point(-4, -5);
+            ExportPDFButton.Location = new Point(-7, -4);
             ExportPDFButton.Name = "ExportPDFButton";
             ExportPDFButton.Padding = new Padding(10, 0, 0, 0);
             ExportPDFButton.Size = new Size(242, 70);
@@ -317,6 +330,32 @@
             ExportPDFButton.Text = "Export PDF";
             ExportPDFButton.UseVisualStyleBackColor = false;
             ExportPDFButton.Click += ExportPDFButton_Click;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(CompressButton);
+            panel1.Location = new Point(3, 329);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(214, 59);
+            panel1.TabIndex = 8;
+            // 
+            // CompressButton
+            // 
+            CompressButton.BackColor = Color.FromArgb(23, 24, 29);
+            CompressButton.BackgroundImageLayout = ImageLayout.Zoom;
+            CompressButton.Cursor = Cursors.Hand;
+            CompressButton.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            CompressButton.ForeColor = Color.White;
+            CompressButton.Image = (Image)resources.GetObject("CompressButton.Image");
+            CompressButton.ImageAlign = ContentAlignment.MiddleLeft;
+            CompressButton.Location = new Point(-7, -6);
+            CompressButton.Name = "CompressButton";
+            CompressButton.Padding = new Padding(10, 0, 0, 0);
+            CompressButton.Size = new Size(242, 70);
+            CompressButton.TabIndex = 3;
+            CompressButton.Text = "Compress";
+            CompressButton.UseVisualStyleBackColor = false;
+            CompressButton.Click += CompressButton_Click;
             // 
             // AddImage
             // 
@@ -343,11 +382,11 @@
             // pictureBox
             // 
             pictureBox.Cursor = Cursors.Hand;
-            pictureBox.Image = Properties.Resources.imagePlaceHolder;
+            pictureBox.Image = (Image)resources.GetObject("pictureBox.Image");
             pictureBox.InitialImage = Properties.Resources.imagePlaceHolder;
-            pictureBox.Location = new Point(0, 0);
+            pictureBox.Location = new Point(0, 23);
             pictureBox.Name = "pictureBox";
-            pictureBox.Size = new Size(556, 556);
+            pictureBox.Size = new Size(620, 602);
             pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox.TabIndex = 4;
             pictureBox.TabStop = false;
@@ -365,57 +404,218 @@
             PicturePanel.Controls.Add(pictureBox);
             PicturePanel.Location = new Point(-4, -3);
             PicturePanel.Name = "PicturePanel";
-            PicturePanel.Size = new Size(561, 559);
+            PicturePanel.Size = new Size(620, 649);
             PicturePanel.TabIndex = 5;
             // 
-            // button1
+            // CropButton
             // 
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.BackColor = Color.DarkSlateGray;
-            button1.BackgroundImageLayout = ImageLayout.Zoom;
-            button1.Cursor = Cursors.Hand;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Image = (Image)resources.GetObject("button1.Image");
-            button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(12, 259);
-            button1.Name = "button1";
-            button1.Padding = new Padding(10, 0, 0, 0);
-            button1.Size = new Size(157, 42);
-            button1.TabIndex = 8;
-            button1.Text = "Crop";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            CropButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            CropButton.BackColor = Color.DarkSlateGray;
+            CropButton.BackgroundImageLayout = ImageLayout.Zoom;
+            CropButton.Cursor = Cursors.Hand;
+            CropButton.FlatAppearance.BorderSize = 0;
+            CropButton.FlatStyle = FlatStyle.Flat;
+            CropButton.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            CropButton.ForeColor = Color.White;
+            CropButton.Image = (Image)resources.GetObject("CropButton.Image");
+            CropButton.ImageAlign = ContentAlignment.MiddleLeft;
+            CropButton.Location = new Point(12, 312);
+            CropButton.Name = "CropButton";
+            CropButton.Padding = new Padding(10, 0, 0, 0);
+            CropButton.Size = new Size(157, 42);
+            CropButton.TabIndex = 8;
+            CropButton.Text = "Crop";
+            CropButton.UseVisualStyleBackColor = true;
+            CropButton.Click += CropButton_Click;
             // 
             // ControlsGroup
             // 
             ControlsGroup.Anchor = AnchorStyles.Right;
-            ControlsGroup.Controls.Add(label1);
-            ControlsGroup.Controls.Add(ShapeComboBox);
-            ControlsGroup.Controls.Add(button1);
-            ControlsGroup.Controls.Add(MedicalState);
-            ControlsGroup.Controls.Add(FilterText);
-            ControlsGroup.Controls.Add(FilterSelect);
-            ControlsGroup.Controls.Add(UndoButton);
-            ControlsGroup.Controls.Add(AddNoteButton);
-            ControlsGroup.Controls.Add(AddVoiceRecordButton);
-            ControlsGroup.Controls.Add(ReportButton);
-            ControlsGroup.Controls.Add(RedoButton);
+            ControlsGroup.Controls.Add(ApplyFilterCheckBox);
+            ControlsGroup.Controls.Add(useMultiColorMapCheckBox);
+            ControlsGroup.Controls.Add(label2);
+            ControlsGroup.Controls.Add(PickColorButton);
             ControlsGroup.Controls.Add(ColorMapTitle);
             ControlsGroup.Controls.Add(ColorMapComboBox);
             ControlsGroup.Controls.Add(CMThreshold);
             ControlsGroup.Controls.Add(ThresholdTitle);
             ControlsGroup.Controls.Add(InvertColorsButton);
+            ControlsGroup.Controls.Add(PlayButton);
+            ControlsGroup.Controls.Add(UnCrop);
+            ControlsGroup.Controls.Add(label1);
+            ControlsGroup.Controls.Add(ShapeComboBox);
+            ControlsGroup.Controls.Add(CropButton);
+            ControlsGroup.Controls.Add(MedicalState);
+            ControlsGroup.Controls.Add(UndoButton);
+            ControlsGroup.Controls.Add(AddNoteButton);
+            ControlsGroup.Controls.Add(AddVoiceRecordButton);
+            ControlsGroup.Controls.Add(ReportButton);
+            ControlsGroup.Controls.Add(RedoButton);
             ControlsGroup.Font = new Font("Microsoft YaHei", 9F);
             ControlsGroup.ForeColor = Color.White;
-            ControlsGroup.Location = new Point(604, 50);
+            ControlsGroup.Location = new Point(616, 50);
             ControlsGroup.Name = "ControlsGroup";
-            ControlsGroup.Size = new Size(181, 496);
+            ControlsGroup.Size = new Size(181, 589);
             ControlsGroup.TabIndex = 7;
             ControlsGroup.TabStop = false;
             ControlsGroup.Text = "Options";
+            // 
+            // ApplyFilterCheckBox
+            // 
+            ApplyFilterCheckBox.Anchor = AnchorStyles.Top;
+            ApplyFilterCheckBox.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+            ApplyFilterCheckBox.Font = new Font("Microsoft YaHei", 9F);
+            ApplyFilterCheckBox.ForeColor = Color.White;
+            ApplyFilterCheckBox.Location = new Point(10, 215);
+            ApplyFilterCheckBox.Name = "ApplyFilterCheckBox";
+            ApplyFilterCheckBox.RightToLeft = RightToLeft.Yes;
+            ApplyFilterCheckBox.Size = new Size(156, 21);
+            ApplyFilterCheckBox.TabIndex = 30;
+            ApplyFilterCheckBox.Text = "Apply Filter";
+            ApplyFilterCheckBox.TextAlign = ContentAlignment.MiddleRight;
+            ApplyFilterCheckBox.UseVisualStyleBackColor = true;
+            ApplyFilterCheckBox.CheckedChanged += ApplyFilterCheckBox_CheckedChanged;
+            // 
+            // useMultiColorMapCheckBox
+            // 
+            useMultiColorMapCheckBox.Anchor = AnchorStyles.Top;
+            useMultiColorMapCheckBox.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+            useMultiColorMapCheckBox.Font = new Font("Microsoft YaHei", 9F);
+            useMultiColorMapCheckBox.ForeColor = Color.White;
+            useMultiColorMapCheckBox.Location = new Point(10, 147);
+            useMultiColorMapCheckBox.Name = "useMultiColorMapCheckBox";
+            useMultiColorMapCheckBox.RightToLeft = RightToLeft.Yes;
+            useMultiColorMapCheckBox.Size = new Size(156, 21);
+            useMultiColorMapCheckBox.TabIndex = 29;
+            useMultiColorMapCheckBox.Text = "Use Multi-Color Map";
+            useMultiColorMapCheckBox.TextAlign = ContentAlignment.MiddleRight;
+            useMultiColorMapCheckBox.UseVisualStyleBackColor = true;
+            useMultiColorMapCheckBox.CheckedChanged += useMultiColorMapsCheckBox_CheckedChanged;
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Top;
+            label2.AutoSize = true;
+            label2.Font = new Font("Microsoft YaHei", 9F);
+            label2.ForeColor = Color.White;
+            label2.Location = new Point(12, 115);
+            label2.Name = "label2";
+            label2.Size = new Size(40, 17);
+            label2.TabIndex = 28;
+            label2.Text = "Color";
+            // 
+            // PickColorButton
+            // 
+            PickColorButton.BackColor = Color.Red;
+            PickColorButton.FlatAppearance.BorderSize = 2;
+            PickColorButton.ForeColor = Color.White;
+            PickColorButton.Location = new Point(143, 110);
+            PickColorButton.Name = "PickColorButton";
+            PickColorButton.Size = new Size(27, 27);
+            PickColorButton.TabIndex = 25;
+            PickColorButton.UseVisualStyleBackColor = false;
+            PickColorButton.Click += PickColorButtonClick;
+            // 
+            // ColorMapTitle
+            // 
+            ColorMapTitle.Anchor = AnchorStyles.Top;
+            ColorMapTitle.AutoSize = true;
+            ColorMapTitle.Font = new Font("Microsoft YaHei", 9F);
+            ColorMapTitle.ForeColor = Color.White;
+            ColorMapTitle.Location = new Point(12, 247);
+            ColorMapTitle.Name = "ColorMapTitle";
+            ColorMapTitle.Size = new Size(105, 17);
+            ColorMapTitle.TabIndex = 27;
+            ColorMapTitle.Text = "Multi-Color Map";
+            // 
+            // ColorMapComboBox
+            // 
+            ColorMapComboBox.AllowDrop = true;
+            ColorMapComboBox.Anchor = AnchorStyles.Top;
+            ColorMapComboBox.BackColor = SystemColors.ButtonFace;
+            ColorMapComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            ColorMapComboBox.ForeColor = Color.FromArgb(23, 24, 29);
+            ColorMapComboBox.FormattingEnabled = true;
+            ColorMapComboBox.Items.AddRange(new object[] { "RGB", "CMY", "OPT", "OTHER" });
+            ColorMapComboBox.Location = new Point(129, 245);
+            ColorMapComboBox.Name = "ColorMapComboBox";
+            ColorMapComboBox.Size = new Size(56, 25);
+            ColorMapComboBox.TabIndex = 22;
+            ColorMapComboBox.SelectedIndexChanged += ColorMapComboBox_SelectedIndexChanged;
+            // 
+            // CMThreshold
+            // 
+            CMThreshold.Anchor = AnchorStyles.Top;
+            CMThreshold.BackColor = Color.White;
+            CMThreshold.Font = new Font("Microsoft YaHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            CMThreshold.Location = new Point(129, 278);
+            CMThreshold.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            CMThreshold.Name = "CMThreshold";
+            CMThreshold.Size = new Size(56, 23);
+            CMThreshold.TabIndex = 24;
+            CMThreshold.TextAlign = HorizontalAlignment.Center;
+            CMThreshold.ValueChanged += CMThreshold_ValueChanged;
+            // 
+            // ThresholdTitle
+            // 
+            ThresholdTitle.Anchor = AnchorStyles.Top;
+            ThresholdTitle.AutoSize = true;
+            ThresholdTitle.Font = new Font("Microsoft YaHei", 9F);
+            ThresholdTitle.ForeColor = Color.White;
+            ThresholdTitle.Location = new Point(12, 280);
+            ThresholdTitle.Name = "ThresholdTitle";
+            ThresholdTitle.Size = new Size(66, 17);
+            ThresholdTitle.TabIndex = 26;
+            ThresholdTitle.Text = "Threshold";
+            // 
+            // InvertColorsButton
+            // 
+            InvertColorsButton.Anchor = AnchorStyles.Top;
+            InvertColorsButton.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+            InvertColorsButton.Font = new Font("Microsoft YaHei", 9F);
+            InvertColorsButton.ForeColor = Color.White;
+            InvertColorsButton.Location = new Point(10, 181);
+            InvertColorsButton.Name = "InvertColorsButton";
+            InvertColorsButton.RightToLeft = RightToLeft.Yes;
+            InvertColorsButton.Size = new Size(156, 21);
+            InvertColorsButton.TabIndex = 23;
+            InvertColorsButton.Text = "Invert Colors";
+            InvertColorsButton.TextAlign = ContentAlignment.MiddleRight;
+            InvertColorsButton.UseVisualStyleBackColor = true;
+            InvertColorsButton.CheckedChanged += InvertColorsButton_CheckedChanged;
+            // 
+            // PlayButton
+            // 
+            PlayButton.Anchor = AnchorStyles.Bottom;
+            PlayButton.Cursor = Cursors.Hand;
+            PlayButton.Image = Properties.Resources.play_button1;
+            PlayButton.Location = new Point(99, 502);
+            PlayButton.Name = "PlayButton";
+            PlayButton.Size = new Size(32, 32);
+            PlayButton.TabIndex = 21;
+            PlayButton.TabStop = false;
+            PlayButton.Click += PlayButton_Click;
+            // 
+            // UnCrop
+            // 
+            UnCrop.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            UnCrop.BackColor = Color.DarkSlateGray;
+            UnCrop.BackgroundImageLayout = ImageLayout.None;
+            UnCrop.Cursor = Cursors.Hand;
+            UnCrop.FlatAppearance.BorderSize = 0;
+            UnCrop.FlatStyle = FlatStyle.Flat;
+            UnCrop.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            UnCrop.ForeColor = Color.White;
+            UnCrop.Image = (Image)resources.GetObject("UnCrop.Image");
+            UnCrop.ImageAlign = ContentAlignment.MiddleLeft;
+            UnCrop.Location = new Point(12, 358);
+            UnCrop.Name = "UnCrop";
+            UnCrop.Padding = new Padding(10, 0, 0, 0);
+            UnCrop.Size = new Size(157, 42);
+            UnCrop.TabIndex = 20;
+            UnCrop.Text = "UnCrop";
+            UnCrop.UseVisualStyleBackColor = true;
+            UnCrop.Click += UnCrop_Click;
             // 
             // label1
             // 
@@ -447,45 +647,18 @@
             // MedicalState
             // 
             MedicalState.AutoSize = true;
-            MedicalState.Location = new Point(12, 349);
+            MedicalState.Location = new Point(12, 415);
             MedicalState.Name = "MedicalState";
             MedicalState.Size = new Size(94, 17);
             MedicalState.TabIndex = 9;
             MedicalState.Text = "Medical State: ";
-            // 
-            // FilterText
-            // 
-            FilterText.Anchor = AnchorStyles.Top;
-            FilterText.AutoSize = true;
-            FilterText.Font = new Font("Microsoft YaHei", 9F);
-            FilterText.ForeColor = Color.White;
-            FilterText.Location = new Point(12, 151);
-            FilterText.Name = "FilterText";
-            FilterText.Size = new Size(36, 17);
-            FilterText.TabIndex = 17;
-            FilterText.Text = "Filter";
-            // 
-            // FilterSelect
-            // 
-            FilterSelect.AllowDrop = true;
-            FilterSelect.Anchor = AnchorStyles.Top;
-            FilterSelect.BackColor = SystemColors.ButtonFace;
-            FilterSelect.DropDownStyle = ComboBoxStyle.DropDownList;
-            FilterSelect.ForeColor = Color.FromArgb(23, 24, 29);
-            FilterSelect.FormattingEnabled = true;
-            FilterSelect.Items.AddRange(new object[] { "None", "Red ", "Blue", "Green ", "Magenta" });
-            FilterSelect.Location = new Point(92, 147);
-            FilterSelect.Name = "FilterSelect";
-            FilterSelect.Size = new Size(81, 25);
-            FilterSelect.TabIndex = 16;
-            FilterSelect.SelectedIndexChanged += FilterSelect_SelectedIndexChanged;
             // 
             // UndoButton
             // 
             UndoButton.Anchor = AnchorStyles.Bottom;
             UndoButton.Cursor = Cursors.Hand;
             UndoButton.Image = Properties.Resources.undo;
-            UndoButton.Location = new Point(47, 23);
+            UndoButton.Location = new Point(47, 27);
             UndoButton.Name = "UndoButton";
             UndoButton.Size = new Size(32, 32);
             UndoButton.TabIndex = 11;
@@ -497,7 +670,7 @@
             AddNoteButton.Anchor = AnchorStyles.Bottom;
             AddNoteButton.Cursor = Cursors.Hand;
             AddNoteButton.Image = Properties.Resources.note;
-            AddNoteButton.Location = new Point(26, 445);
+            AddNoteButton.Location = new Point(54, 540);
             AddNoteButton.Name = "AddNoteButton";
             AddNoteButton.Size = new Size(32, 32);
             AddNoteButton.TabIndex = 13;
@@ -508,19 +681,20 @@
             // 
             AddVoiceRecordButton.Anchor = AnchorStyles.Bottom;
             AddVoiceRecordButton.Cursor = Cursors.Hand;
-            AddVoiceRecordButton.Image = Properties.Resources.voiceRecord;
-            AddVoiceRecordButton.Location = new Point(76, 445);
+            AddVoiceRecordButton.Image = Properties.Resources.voiceRecord1;
+            AddVoiceRecordButton.Location = new Point(54, 502);
             AddVoiceRecordButton.Name = "AddVoiceRecordButton";
             AddVoiceRecordButton.Size = new Size(32, 32);
             AddVoiceRecordButton.TabIndex = 14;
             AddVoiceRecordButton.TabStop = false;
+            AddVoiceRecordButton.Click += AddVoiceRecordButton_Click;
             // 
             // ReportButton
             // 
             ReportButton.Anchor = AnchorStyles.Bottom;
             ReportButton.Cursor = Cursors.Hand;
             ReportButton.Image = Properties.Resources.report1;
-            ReportButton.Location = new Point(124, 445);
+            ReportButton.Location = new Point(99, 540);
             ReportButton.Name = "ReportButton";
             ReportButton.Size = new Size(32, 32);
             ReportButton.TabIndex = 15;
@@ -532,81 +706,12 @@
             RedoButton.Anchor = AnchorStyles.Bottom;
             RedoButton.Cursor = Cursors.Hand;
             RedoButton.Image = Properties.Resources.redo;
-            RedoButton.Location = new Point(106, 23);
+            RedoButton.Location = new Point(106, 27);
             RedoButton.Name = "RedoButton";
             RedoButton.Size = new Size(32, 32);
             RedoButton.TabIndex = 12;
             RedoButton.TabStop = false;
             RedoButton.Click += RedoButton_Click;
-            // 
-            // ColorMapTitle
-            // 
-            ColorMapTitle.Anchor = AnchorStyles.Top;
-            ColorMapTitle.AutoSize = true;
-            ColorMapTitle.Font = new Font("Microsoft YaHei", 9F);
-            ColorMapTitle.ForeColor = Color.White;
-            ColorMapTitle.Location = new Point(12, 113);
-            ColorMapTitle.Name = "ColorMapTitle";
-            ColorMapTitle.Size = new Size(71, 17);
-            ColorMapTitle.TabIndex = 10;
-            ColorMapTitle.Text = "Color Map";
-            // 
-            // ColorMapComboBox
-            // 
-            ColorMapComboBox.AllowDrop = true;
-            ColorMapComboBox.Anchor = AnchorStyles.Top;
-            ColorMapComboBox.BackColor = SystemColors.ButtonFace;
-            ColorMapComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            ColorMapComboBox.ForeColor = Color.FromArgb(23, 24, 29);
-            ColorMapComboBox.FormattingEnabled = true;
-            ColorMapComboBox.Items.AddRange(new object[] { "None", "Red ", "Blue", "Green ", "Magenta" });
-            ColorMapComboBox.Location = new Point(92, 109);
-            ColorMapComboBox.Name = "ColorMapComboBox";
-            ColorMapComboBox.Size = new Size(81, 25);
-            ColorMapComboBox.TabIndex = 6;
-            ColorMapComboBox.SelectedIndexChanged += ColorMapComboBox_SelectedIndexChanged;
-            // 
-            // CMThreshold
-            // 
-            CMThreshold.Anchor = AnchorStyles.Top;
-            CMThreshold.BackColor = Color.White;
-            CMThreshold.Font = new Font("Microsoft YaHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CMThreshold.Location = new Point(92, 186);
-            CMThreshold.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
-            CMThreshold.Name = "CMThreshold";
-            CMThreshold.Size = new Size(81, 23);
-            CMThreshold.TabIndex = 8;
-            CMThreshold.TextAlign = HorizontalAlignment.Center;
-            CMThreshold.ValueChanged += CMThreshold_ValueChanged;
-            // 
-            // ThresholdTitle
-            // 
-            ThresholdTitle.Anchor = AnchorStyles.Top;
-            ThresholdTitle.AutoSize = true;
-            ThresholdTitle.Font = new Font("Microsoft YaHei", 9F);
-            ThresholdTitle.ForeColor = Color.White;
-            ThresholdTitle.Location = new Point(12, 190);
-            ThresholdTitle.Name = "ThresholdTitle";
-            ThresholdTitle.Size = new Size(66, 17);
-            ThresholdTitle.TabIndex = 9;
-            ThresholdTitle.Text = "Threshold";
-            // 
-            // InvertColorsButton
-            // 
-            InvertColorsButton.Anchor = AnchorStyles.Top;
-            InvertColorsButton.AutoSize = true;
-            InvertColorsButton.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
-            InvertColorsButton.Font = new Font("Microsoft YaHei", 9F);
-            InvertColorsButton.ForeColor = Color.White;
-            InvertColorsButton.Location = new Point(12, 225);
-            InvertColorsButton.Name = "InvertColorsButton";
-            InvertColorsButton.RightToLeft = RightToLeft.Yes;
-            InvertColorsButton.Size = new Size(102, 21);
-            InvertColorsButton.TabIndex = 7;
-            InvertColorsButton.Text = "Invert Colors";
-            InvertColorsButton.TextAlign = ContentAlignment.MiddleCenter;
-            InvertColorsButton.UseVisualStyleBackColor = true;
-            InvertColorsButton.CheckedChanged += InvertColorsButton_CheckedChanged;
             // 
             // drawerAnimationTimer
             // 
@@ -621,7 +726,7 @@
             MainScreenPanel.Controls.Add(PicturePanel);
             MainScreenPanel.Location = new Point(3, 3);
             MainScreenPanel.Name = "MainScreenPanel";
-            MainScreenPanel.Size = new Size(1430, 1030);
+            MainScreenPanel.Size = new Size(1430, 1120);
             MainScreenPanel.TabIndex = 8;
             // 
             // tabControl1
@@ -632,10 +737,10 @@
             tabControl1.Controls.Add(searchTabPage);
             tabControl1.ImeMode = ImeMode.Off;
             tabControl1.ItemSize = new Size(0, 1);
-            tabControl1.Location = new Point(218, 40);
+            tabControl1.Location = new Point(219, 41);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(817, 568);
+            tabControl1.Size = new Size(817, 658);
             tabControl1.TabIndex = 2;
             // 
             // editingTabPage
@@ -645,7 +750,7 @@
             editingTabPage.Location = new Point(4, 5);
             editingTabPage.Name = "editingTabPage";
             editingTabPage.Padding = new Padding(3);
-            editingTabPage.Size = new Size(809, 559);
+            editingTabPage.Size = new Size(809, 649);
             editingTabPage.TabIndex = 0;
             editingTabPage.Text = "Coloring";
             // 
@@ -656,7 +761,7 @@
             comparisonTabPage.Location = new Point(4, 5);
             comparisonTabPage.Name = "comparisonTabPage";
             comparisonTabPage.Padding = new Padding(3);
-            comparisonTabPage.Size = new Size(809, 559);
+            comparisonTabPage.Size = new Size(809, 649);
             comparisonTabPage.TabIndex = 1;
             comparisonTabPage.Text = "Comparing";
             // 
@@ -670,7 +775,7 @@
             comparisonPanel.Dock = DockStyle.Fill;
             comparisonPanel.Location = new Point(3, 3);
             comparisonPanel.Name = "comparisonPanel";
-            comparisonPanel.Size = new Size(803, 553);
+            comparisonPanel.Size = new Size(803, 643);
             comparisonPanel.TabIndex = 12;
             // 
             // AfterLabel
@@ -754,7 +859,7 @@
             CompareButton.Location = new Point(336, 467);
             CompareButton.Name = "CompareButton";
             CompareButton.Padding = new Padding(0, 0, 0, 5);
-            CompareButton.Size = new Size(134, 46);
+            CompareButton.Size = new Size(134, 136);
             CompareButton.TabIndex = 8;
             CompareButton.Text = "Compare";
             CompareButton.TextAlign = ContentAlignment.MiddleCenter;
@@ -771,7 +876,7 @@
             searchTabPage.Location = new Point(4, 5);
             searchTabPage.Name = "searchTabPage";
             searchTabPage.Padding = new Padding(3);
-            searchTabPage.Size = new Size(809, 559);
+            searchTabPage.Size = new Size(809, 649);
             searchTabPage.TabIndex = 2;
             searchTabPage.Text = "tabPage3";
             // 
@@ -848,12 +953,38 @@
             txtDirectory.Size = new Size(273, 23);
             txtDirectory.TabIndex = 0;
             // 
+            // panel2
+            // 
+            panel2.Controls.Add(ShareButton);
+            panel2.Location = new Point(3, 394);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(214, 59);
+            panel2.TabIndex = 9;
+            // 
+            // Share
+            // 
+            ShareButton.BackColor = Color.FromArgb(23, 24, 29);
+            ShareButton.BackgroundImageLayout = ImageLayout.Zoom;
+            ShareButton.Cursor = Cursors.Hand;
+            ShareButton.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            ShareButton.ForeColor = Color.White;
+            ShareButton.Image = (Image)resources.GetObject("Share.Image");
+            ShareButton.ImageAlign = ContentAlignment.MiddleLeft;
+            ShareButton.Location = new Point(-6, -7);
+            ShareButton.Name = "Share";
+            ShareButton.Padding = new Padding(10, 0, 0, 0);
+            ShareButton.Size = new Size(242, 70);
+            ShareButton.TabIndex = 5;
+            ShareButton.Text = "Share";
+            ShareButton.UseVisualStyleBackColor = false;
+            ShareButton.Click += Share_Click;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkSlateGray;
-            ClientSize = new Size(1035, 608);
+            ClientSize = new Size(1035, 700);
             Controls.Add(Drawer);
             Controls.Add(TopBar);
             Controls.Add(tabControl1);
@@ -874,16 +1005,18 @@
             Search.ResumeLayout(false);
             Saving.ResumeLayout(false);
             ExportPDF.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             PicturePanel.ResumeLayout(false);
             ControlsGroup.ResumeLayout(false);
             ControlsGroup.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)CMThreshold).EndInit();
+            ((System.ComponentModel.ISupportInitialize)PlayButton).EndInit();
             ((System.ComponentModel.ISupportInitialize)UndoButton).EndInit();
             ((System.ComponentModel.ISupportInitialize)AddNoteButton).EndInit();
             ((System.ComponentModel.ISupportInitialize)AddVoiceRecordButton).EndInit();
             ((System.ComponentModel.ISupportInitialize)ReportButton).EndInit();
             ((System.ComponentModel.ISupportInitialize)RedoButton).EndInit();
-            ((System.ComponentModel.ISupportInitialize)CMThreshold).EndInit();
             MainScreenPanel.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
             editingTabPage.ResumeLayout(false);
@@ -896,6 +1029,7 @@
             ((System.ComponentModel.ISupportInitialize)comparePictureBox1).EndInit();
             searchTabPage.ResumeLayout(false);
             searchTabPage.PerformLayout();
+            panel2.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -916,11 +1050,6 @@
         private Panel Saving;
         private Button SavingButton;
         private GroupBox ControlsGroup;
-        private Label ColorMapTitle;
-        private ComboBox ColorMapComboBox;
-        private NumericUpDown CMThreshold;
-        private Label ThresholdTitle;
-        private CheckBox InvertColorsButton;
         private PictureBox UndoButton;
         private PictureBox RedoButton;
         private PictureBox AddNoteButton;
@@ -928,8 +1057,6 @@
         private PictureBox ReportButton;
         private Panel Search;
         private Button SearchTab;
-        private Label FilterText;
-        private ComboBox FilterSelect;
         private TabControl tabControl1;
         private TabPage editingTabPage;
         private TabPage comparisonTabPage;
@@ -953,8 +1080,23 @@
         private Button selectDirectoryButton;
         private Panel ExportPDF;
         private Button ExportPDFButton;
-        private Button button1;
+        private Button CropButton;
         private Label label1;
         private ComboBox ShapeComboBox;
+        private Button UnCrop;
+        private PictureBox PlayButton;
+        private Panel panel1;
+        private Button CompressButton;
+        private CheckBox ApplyFilterCheckBox;
+        private CheckBox useMultiColorMapCheckBox;
+        private Label label2;
+        private Button PickColorButton;
+        private Label ColorMapTitle;
+        private ComboBox ColorMapComboBox;
+        private NumericUpDown CMThreshold;
+        private Label ThresholdTitle;
+        private CheckBox InvertColorsButton;
+        private Panel panel2;
+        private Button ShareButton;
     }
 }

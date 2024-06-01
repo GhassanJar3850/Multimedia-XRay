@@ -6,12 +6,17 @@ using iText.Layout;
 using iText.Layout.Element;
 using System.Collections;
 using System.Diagnostics;
-using System.Drawing.Drawing2D;
+using System.Windows.Forms;
 using XRayProject.Properties;
-using Ellipse =  XRayProject.Shapes.Ellipse;
-using Triangle =  XRayProject.Shapes.Triangle;
+using Ellipse = XRayProject.Shapes.Ellipse;
+using Triangle = XRayProject.Shapes.Triangle;
 using Color = System.Drawing.Color;
 using Image = System.Drawing.Image;
+using NAudio.Wave;
+using SharpCompress.Archives;
+using SharpCompress.Archives.Zip;
+using SharpCompress.Common;
+using SharpCompress.Writers;
 
 namespace XRayProject
 {
@@ -27,6 +32,8 @@ namespace XRayProject
         Color RectangleBorderColor = Color.OrangeRed;
         Crop? crop;
         bool cropShown;
+        private Point pictureBoxDefaultLocation = new Point(0, 23);
+        private Size pictureBoxDefaultSize = new Size(620, 602);
 
         #endregion
 
@@ -40,36 +47,59 @@ namespace XRayProject
         private Shape currentShape = Shape.Rectangle;
         private TextOnImageDialog textOnImageDialog = new TextOnImageDialog();
         private writeReportDialog reportDialog = new writeReportDialog();
+        private FileShareOption fileShareOptionDialog = new FileShareOption();
         private List<dynamic> selectedRegions = new List<dynamic>();
         private List<dynamic> deletedSelectedRegions = new List<dynamic>();
-
         private Point startPoint = new Point(0, 0);
         private bool isMouseDown = false;
         private int currentShapeIndex = -1;
         private int currentColorMapIndex = 0;
-        private int currentFilterIndex = 0;
         private int IndicesOffset = 0;
         private int sortColumn = -1;
         private bool sortAscending = true;
         private bool makeSymetric = false;
         private Image? image;
+        private WaveInEvent? waveIn;
+        private WaveFileWriter? writer;
+        private WaveOutEvent? waveOut;
+        private MemoryStream audioStream;
+        private bool isRecording = false;
+        private bool isPlaying = false;
+
+        #endregion
+
+        #region Key Listener
+        private void Form2_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.ControlKey)
+            {
+                makeSymetric = true;
+
+            }
+
+        }
+
+        private void Form2_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.ControlKey)
+            {
+                makeSymetric = false;
+            }
+        }
+
+        private bool useMultiColorMaps = false;
+        private bool applyFilter = false;
         #endregion
 
         #region Color Maps
         private List<Color[]> colorMaps = new List<Color[]>()
         {
-              new Color[] { Color.Transparent, Color.Transparent, Color.Transparent }, // None
-              //new Color[] { Color.Red, Color.Green, Color.Blue }, //RGB
-              //new Color[] { Color.Cyan,Color.Magenta,Color.Yellow}, //CMY
-              //new Color[] { Color.Orange, Color.Purple, Color.Teal}, // OPT
-              //new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue}, //OTHER
-
-              new Color[] { Color.Transparent, Color.Transparent,Color.Red },
-              new Color[] { Color.Transparent, Color.Transparent,Color.Blue},
-              new Color[] { Color.Transparent, Color.Transparent,Color.Green},
-              new Color[] { Color.Transparent, Color.Transparent,Color.Magenta},
-
+              new Color[] { Color.Red, Color.Green, Color.Blue }, //RGB
+              new Color[] { Color.Cyan,Color.Magenta,Color.Yellow}, //CMY
+              new Color[] { Color.Orange, Color.Purple, Color.Teal}, // OPT
+              new Color[] { Color.Pink, Color.DarkKhaki, Color.AliceBlue}, //OTHER
         };
+        private Color[] singleColorMap = new Color[] { Color.Transparent, Color.Transparent, Color.Red };
         #endregion
 
         #region Form Loading
@@ -79,24 +109,23 @@ namespace XRayProject
             InitializeComponent();
             InitializeImageList();
             InitializeListView();
+            fileShareOptionDialog.OnFileChoose += fileShareOptionDialog_OnFileChooseAsync;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.AllowDrop = true;
             this.DragEnter += new DragEventHandler(pictureBox_DragEnter!);
             this.DragDrop += new DragEventHandler(pictureBox_DragDrop!);
             ColorMapComboBox.SelectedIndex = 0;
-            FilterSelect.SelectedIndex = 0;
             ShapeComboBox.SelectedIndex = 0;
             CMThreshold.Value = 25;
-
+            singleColorMap[2] = Color.Transparent;
+            PickColorButton.BackColor = Color.Transparent;
         }
 
 
 
         private void Form2_Load(object sender, EventArgs e)
         {
-
             txtDirectory.Text = "C:\\Users\\ccsmu\\Desktop\\Container\\Multimedia";
-
         }
         #endregion
 
@@ -219,6 +248,24 @@ namespace XRayProject
                 {
                     image = Image.FromFile(files[0]);
                     pictureBox.Image = Image.FromFile(files[0]);
+
+
+                    float aspectRatio = (float)image.Width / image.Height;
+                    if (aspectRatio <= 1)
+                    {
+                        int width = (int)(pictureBoxDefaultSize.Height * aspectRatio);
+                        int x = (pictureBoxDefaultSize.Width - width) / 2;
+                        pictureBox.Size = new Size(width, pictureBoxDefaultSize.Height);
+                        pictureBox.Location = new Point(pictureBoxDefaultLocation.X + x, pictureBoxDefaultLocation.Y);
+                    }
+                    else if (aspectRatio > 1)
+                    {
+                        int height = (int)(pictureBoxDefaultSize.Width / aspectRatio);
+                        int y = (pictureBoxDefaultSize.Height - height) / 2;
+                        pictureBox.Size = new Size(pictureBoxDefaultSize.Width, height);
+                        pictureBox.Location = new Point(pictureBoxDefaultLocation.X, pictureBoxDefaultLocation.Y + y);
+
+                    }
                 }
 
             }
@@ -245,27 +292,45 @@ namespace XRayProject
                 string imagePath = openFileDialog.FileName;
                 image = Image.FromFile(imagePath);
                 pictureBox.Image = Image.FromFile(imagePath);
+
+                float aspectRatio = (float)image.Width / image.Height;
+                if (aspectRatio <= 1)
+                {
+                    int width = (int)(pictureBoxDefaultSize.Height * aspectRatio);
+                    int x = (pictureBoxDefaultSize.Width - width) / 2;
+                    pictureBox.Size = new Size(width, pictureBoxDefaultSize.Height);
+                    pictureBox.Location = new Point(pictureBoxDefaultLocation.X + x, pictureBoxDefaultLocation.Y);
+                }
+                else if (aspectRatio > 1)
+                {
+                    int height = (int)(pictureBoxDefaultSize.Width / aspectRatio);
+                    int y = (pictureBoxDefaultSize.Height - height) / 2;
+                    pictureBox.Size = new Size(pictureBoxDefaultSize.Width, height);
+                    pictureBox.Location = new Point(pictureBoxDefaultLocation.X, pictureBoxDefaultLocation.Y + y);
+
+                }
+
             }
 
         }
         private void SavingButton_Click(object sender, EventArgs e)
         {
+            try
+            {
+                string imagePath = SaveImage();
+                Process.Start(new ProcessStartInfo(imagePath) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private string SaveImage()
+        {
             if (pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.EnteredText != null))
             {
-                Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
-
-                pictureBox.DrawToBitmap(bitmap, new Rectangle(0, 0, pictureBox.Width, pictureBox.Height));
-
-                using (Graphics g = Graphics.FromImage(bitmap))
-                {
-                    for (int i = 0; i < selectedRegions.Count; i++)
-                    {
-                        using (Pen pen = new Pen(RectangleBorderColor, 2))
-                        {
-                            g.DrawRectangle(pen, selectedRegions[i]);
-                        }
-                    }
-                }
+                Bitmap bitmap = RenderImage();
 
                 SaveFileDialog saveFileDialog = new SaveFileDialog();
                 saveFileDialog.Filter = "Image Files (*.png;*.jpg;*.bmp)|*.png;*.jpg;*.bmp|All files (*.*)|*.*";
@@ -275,13 +340,16 @@ namespace XRayProject
                 if (result == DialogResult.OK)
                 {
                     bitmap.Save(saveFileDialog.FileName);
+
                 }
+                return saveFileDialog.FileName;
             }
             else
             {
-                MessageBox.Show("You have to edit the image in order to save it.");
+                throw new Exception("You have to edit the image in order to save it.");
             }
         }
+
         private void ColorMapComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             currentColorMapIndex = ColorMapComboBox.SelectedIndex;
@@ -290,11 +358,6 @@ namespace XRayProject
         private void ShapeComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             currentShape = Enum.GetValues<Shape>().ElementAt(ShapeComboBox.SelectedIndex);
-        }
-        private void FilterSelect_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            currentFilterIndex = FilterSelect.SelectedIndex;
-            pictureBox.Invalidate();
         }
         private void InvertColorsButton_CheckedChanged(object sender, EventArgs e)
         {
@@ -348,6 +411,29 @@ namespace XRayProject
             UndoButton.Image = selectedRegions.Count == 0 ? Resources.undoGreyedOut : Resources.undo;
             RedoButton.Image = deletedSelectedRegions.Count == 0 ? Resources.redoGreyedOut : Resources.redo;
         }
+        private void PickColorButtonClick(object sender, EventArgs e)
+        {
+            ColorDialog colorDialog = new ColorDialog();
+            colorDialog.ShowDialog();
+
+            colorDialog.Color = colorDialog.Color == Color.White ? Color.Transparent : colorDialog.Color;
+
+            singleColorMap[2] = colorDialog.Color;
+            PickColorButton.BackColor = colorDialog.Color;
+            pictureBox.Invalidate();
+        }
+
+        private void useMultiColorMapsCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            useMultiColorMaps = useMultiColorMapCheckBox.Checked;
+            pictureBox.Invalidate();
+        }
+
+        private void ApplyFilterCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            applyFilter = ApplyFilterCheckBox.Checked;
+            pictureBox.Invalidate();
+        }
         #endregion
 
         #region Drawing Implementation
@@ -365,6 +451,11 @@ namespace XRayProject
             else if (currentShape == Shape.Ellipse)
             {
                 selectedRegions.Add(new Ellipse());
+            }
+            else if (currentShape == Shape.Triangle)
+            {
+                selectedRegions.Add(new Triangle());
+
             }
         }
 
@@ -410,6 +501,21 @@ namespace XRayProject
                     }
                     pictureBox.Invalidate();
                 }
+                else if (currentShape == Shape.Triangle)
+                {
+                    if (makeSymetric)
+                    {
+                        int side = (int)MathF.Min(width, height);
+                        selectedRegions[currentShapeIndex] = new Triangle(x, y, side, side, flipped: y < startPoint.Y);
+                    }
+                    else
+                    {
+
+                        selectedRegions[currentShapeIndex] = new Triangle(x, y, width, height, flipped: y < startPoint.Y);
+
+                    }
+                    pictureBox.Invalidate();
+                }
 
             }
         }
@@ -419,13 +525,14 @@ namespace XRayProject
             ChangeRedoUndoButtonColorsBasedOnState();
             if (pictureBox.Image != null)
             {
-                if (currentFilterIndex != 0)
+                if (applyFilter && singleColorMap[2] != Color.Transparent)
                 {
                     Bitmap bitmap = (Bitmap)pictureBox.Image;
 
-                    // Calculate the scaling factors
                     float scaleX = (float)bitmap.Width / pictureBox.ClientSize.Width;
                     float scaleY = (float)bitmap.Height / pictureBox.ClientSize.Height;
+
+
                     for (int x = 0; x < pictureBox.ClientSize.Width; x++)
                     {
                         for (int y = 0; y < pictureBox.ClientSize.Height; y++)
@@ -435,7 +542,7 @@ namespace XRayProject
                             if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height)
                             {
                                 Color currentColor = bitmap.GetPixel(imageX, imageY);
-                                Color mappedColor = MapColor(currentColor.GetBrightness(), 0.5f, true);
+                                Color mappedColor = MapColor(currentColor.GetBrightness(), 0.5f);
                                 Brush brush = new SolidBrush(mappedColor);
                                 e.Graphics.FillRectangle(brush, x, y, 1, 1);
                                 brush.Dispose();
@@ -459,13 +566,13 @@ namespace XRayProject
                     if (selectedRegions[i] is Ellipse)
                     {
                         using (Pen pen = new Pen(RectangleBorderColor, 2))
-                        {
                             e.Graphics.DrawEllipse(pen, selectedRegions[i].X, selectedRegions[i].Y, selectedRegions[i].Width, selectedRegions[i].Height);
-                            GraphicsPath graphicsPath = new GraphicsPath();
-
-                        }
                     }
-
+                    if (selectedRegions[i] is Triangle)
+                    {
+                        using (Pen pen = new Pen(RectangleBorderColor, 2))
+                            e.Graphics.DrawPolygon(pen, new Point[] { selectedRegions[i].A, selectedRegions[i].B, selectedRegions[i].C });
+                    }
                     Bitmap bitmap = (Bitmap)pictureBox.Image;
 
                     // Calculate the scaling factors
@@ -507,7 +614,7 @@ namespace XRayProject
                     {
                         MedicalState.Text = "Medical State:\n Healthy";// + averageBrightness.ToString();
                     }
-                    if (currentColorMapIndex != 0)
+                    if (singleColorMap[2] != Color.Transparent || useMultiColorMaps)
                     {
                         // Map colors based on average brightness using interpolation
 
@@ -532,30 +639,36 @@ namespace XRayProject
                                             e.Graphics.FillRectangle(brush, x, y, 1, 1);
                                         }
                                     }
+                                    else if (selectedRegions[i] is Triangle)
+                                    {
+                                        if (selectedRegions[i].WithinTriangle(new Point(x, y)))
+                                        {
+                                            e.Graphics.FillRectangle(brush, x, y, 1, 1);
+                                        }
+                                    }
                                     brush.Dispose();
                                 }
                             }
                         }
-
                     }
 
                 }
             }
         }
 
-        
 
-        
+
+
         #endregion
 
         #region Color Mapping Logic
-        private Color MapColor(double brightness, double averageBrightness, bool isFilter = false)
+        private Color MapColor(double brightness, double averageBrightness)
         {
 
             // Spectrum
-            Color lowColor = colorMaps[!isFilter ? currentColorMapIndex : currentFilterIndex][Math.Abs(IndicesOffset - 2)];
-            Color mediumColor = colorMaps[!isFilter ? currentColorMapIndex : currentFilterIndex][Math.Abs(IndicesOffset - 1)];
-            Color highColor = colorMaps[!isFilter ? currentColorMapIndex : currentFilterIndex][Math.Abs(IndicesOffset - 0)];
+            Color lowColor = useMultiColorMaps ? colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 2)] : singleColorMap[2];
+            Color mediumColor = useMultiColorMaps ? colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 1)] : singleColorMap[1];
+            Color highColor = useMultiColorMaps ? colorMaps[currentColorMapIndex][Math.Abs(IndicesOffset - 0)] : singleColorMap[0];
 
             double percentageDifferenceFromAverage = (double)CMThreshold.Value / 100;
             double highThreshold = averageBrightness * (1 + percentageDifferenceFromAverage);
@@ -626,61 +739,25 @@ namespace XRayProject
         #region Export PDF
         private void ExportToPdf(string filePath)
         {
-            using (PdfWriter writer = new PdfWriter(filePath))
-            using (PdfDocument pdf = new PdfDocument(writer))
-            using (Document document = new Document(pdf))
-            {
-                iText.Kernel.Colors.Color backgroundColor = new DeviceRgb(47, 79, 79);
-                document.SetBackgroundColor(backgroundColor);
-
-                Paragraph paragraph = new Paragraph("\n\n\n" + reportDialog.ReportText);
-                paragraph.SetHorizontalAlignment(iText.Layout.Properties.HorizontalAlignment.CENTER);
-                document.Add(paragraph);
-
-                Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
-
-                pictureBox.DrawToBitmap(bitmap, new Rectangle(0, 0, pictureBox.Width, pictureBox.Height));
-
-                using (Graphics g = Graphics.FromImage(bitmap))
-                {
-                    for (int i = 0; i < selectedRegions.Count; i++)
-                    {
-                        using (Pen pen = new Pen(RectangleBorderColor, 2))
-                        {
-                            g.DrawRectangle(pen, selectedRegions[i]);
-                        }
-                    }
-                }
-
-                if (pictureBox.Image != null)
-                {
-                    using (MemoryStream ms = new MemoryStream())
-                    {
-                        bitmap.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
-                        byte[] imageBytes = ms.ToArray();
-                        ImageData data = ImageDataFactory.Create(imageBytes);
-
-                        try
-                        {
-                            iText.Kernel.Pdf.Xobject.PdfImageXObject pdfImage = new iText.Kernel.Pdf.Xobject.PdfImageXObject(data);
-                            document.Add(new iText.Layout.Element.Image(pdfImage));
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show("Error adding image to PDF: " + ex.Message);
-                        }
-                    }
-                }
-            }
+            PdfWriter writer = new PdfWriter(filePath);
+            RenderPdf(writer);
+            Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
         }
 
         private void ExportPDFButton_Click(object sender, EventArgs e)
         {
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
-            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            if (pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.Text != null) && reportDialog.ReportText != null)
             {
-                ExportToPdf(saveFileDialog.FileName);
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    ExportToPdf(saveFileDialog.FileName);
+                }
+            }
+            else
+            {
+                MessageBox.Show("You must add an Xray Image and select infected regions and write a medical report before exporting to PDF.");
             }
         }
         #endregion
@@ -995,10 +1072,15 @@ namespace XRayProject
             }
         }
 
+
+        #endregion
+
+        #region Apply Fourier
+
         #endregion
 
         #region Crop
-        private void button1_Click(object sender, EventArgs e)
+        private void CropButton_Click(object sender, EventArgs e)
         {
             if (image != null && !cropShown)
             {
@@ -1008,6 +1090,12 @@ namespace XRayProject
                 crop.Show();
                 cropShown = true;
             }
+        }
+
+        private void UnCrop_Click(object sender, EventArgs e)
+        {
+            pictureBox.Image = image;
+            pictureBox.Invalidate();
         }
 
         private void crop_OnCropImage(object? sender, Crop.OnCropImageArgs e)
@@ -1026,36 +1114,381 @@ namespace XRayProject
         }
         #endregion
 
-
-
-
-        private void Form2_KeyDown(object sender, KeyEventArgs e)
+        #region recored 
+        private void AddVoiceRecordButton_Click(object sender, EventArgs e)
         {
-            if (e.KeyCode == Keys.ControlKey)
+            isRecording = !isRecording;
+            if (isRecording)
             {
-                makeSymetric = true;
+                AddVoiceRecordButton.Image = XRayProject.Properties.Resources.stop_button;
+                AddVoiceRecordButton.Invalidate();
+                audioStream = new MemoryStream();
+                waveIn = new WaveInEvent();
+                waveIn.WaveFormat = new WaveFormat(44100, 1); // 44.1kHz mono
+                waveIn.DataAvailable += OnDataAvailable;
+                waveIn.RecordingStopped += OnRecordingStopped;
 
+                writer = new WaveFileWriter(new IgnoreDisposeStream(audioStream), waveIn.WaveFormat);
+                waveIn.StartRecording();
+            }
+            else
+            {
+                waveIn?.StopRecording();
+                AddVoiceRecordButton.Image = XRayProject.Properties.Resources.voiceRecord;
+                AddVoiceRecordButton.Invalidate();
+            }
+
+        }
+        private void OnDataAvailable(object? sender, WaveInEventArgs e)
+        {
+            if (writer != null)
+            {
+                writer.Write(e.Buffer, 0, e.BytesRecorded);
+                writer.Flush();
+            }
+        }
+
+        private void OnRecordingStopped(object? sender, StoppedEventArgs e)
+        {
+            if (writer != null)
+            {
+                writer.Dispose();
+                writer = null;
+            }
+
+            if (waveIn != null)
+            {
+                waveIn.Dispose();
+                waveIn = null;
+            }
+            if (waveOut != null)
+            {
+                waveOut.Dispose();
+                waveOut = null;
+            }
+        }
+
+        private void PlayButton_Click(object sender, EventArgs e)
+        {
+            if (waveOut == null)
+            {
+                if (audioStream != null)
+                {
+                    IntializeAudioWave();
+                }
+            }
+            else
+            {
+                if (waveOut.PlaybackState == PlaybackState.Playing)
+                {
+                    waveOut?.Pause();
+                    PlayButton.Image = XRayProject.Properties.Resources.play_button1;
+                    PlayButton.Invalidate();
+                }
+                else if (waveOut.PlaybackState == PlaybackState.Paused)
+                {
+                    waveOut.Play();
+                    PlayButton.Image = XRayProject.Properties.Resources.stop_button;
+                    PlayButton.Invalidate();
+                }
+                else if (waveOut.PlaybackState == PlaybackState.Stopped)
+                {
+                    IntializeAudioWave();
+
+                }
             }
 
         }
 
-        private void Form2_KeyUp(object sender, KeyEventArgs e)
+        private void IntializeAudioWave()
         {
-            if (e.KeyCode == Keys.ControlKey)
+            audioStream.Position = 0; // Reset stream position to the beginning
+            var waveReader = new WaveFileReader(audioStream);
+            waveOut = new WaveOutEvent();
+            waveOut.Init(waveReader);
+            waveOut.Play();
+            PlayButton.Image = XRayProject.Properties.Resources.stop_button;
+            PlayButton.Invalidate();
+            waveOut.PlaybackStopped += WaveOut_PlaybackStopped;
+        }
+
+        private void WaveOut_PlaybackStopped(object? sender, StoppedEventArgs e)
+        {
+            PlayButton.Image = XRayProject.Properties.Resources.play_button1;
+            PlayButton.Invalidate();
+        }
+        #endregion
+
+        #region Copmress Files
+        private void CompressButton_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "ZIP files (*.zip)|*.zip";
+            saveFileDialog.DefaultExt = "zip";
+            saveFileDialog.AddExtension = true;
+            saveFileDialog.Title = "Save Compressed Files";
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                makeSymetric = false;
+                CompressFiles(saveFileDialog.FileName);
             }
+        }
+
+        private void CompressFiles(string filePath)
+        {
+            var archiveStream = new MemoryStream();
+            var archive = ZipArchive.Create();
+            if (!(pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.Text != null) && reportDialog.ReportText != null))
+            {
+                MessageBox.Show("You must add an Xray Image and select infected regions and write a medical report before exporting to PDF.");
+                return;
+            }
+
+            Bitmap bitmap = RenderImage();
+
+
+            MemoryStream imageStream = new MemoryStream();
+
+            bitmap.Save(imageStream, System.Drawing.Imaging.ImageFormat.Png);
+            imageStream.Position = 0;
+
+            archive.AddEntry("image.png", imageStream, true);
+            archive.SaveTo(archiveStream, new WriterOptions(CompressionType.Deflate));
+
+
+            if (audioStream != null)
+            {
+                audioStream.Position = 0;
+
+                archive.AddEntry("voice.wav", audioStream, true);
+                archive.SaveTo(archiveStream, new WriterOptions(CompressionType.Deflate));
+            }
+
+            MemoryStream pdfStream = new MemoryStream();
+            PdfWriter writer = new PdfWriter(new IgnoreDisposeStream(pdfStream));
+            RenderPdf(writer);
+
+            pdfStream.Position = 0;
+            archive.AddEntry("report.pdf", pdfStream, true);
+            archive.SaveTo(archiveStream, new WriterOptions(CompressionType.Deflate));
+
+
+            File.WriteAllBytes(filePath, archiveStream.ToArray());
+            Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
+
+        }
+
+        #endregion
+
+        #region Render Pdf
+        private void RenderPdf(PdfWriter writer)
+        {
+            using (PdfDocument pdf = new PdfDocument(writer))
+            using (Document document = new Document(pdf))
+            {
+                iText.Kernel.Colors.Color backgroundColor = new DeviceRgb(47, 79, 79);
+                document.SetBackgroundColor(backgroundColor);
+
+                Paragraph paragraph = new Paragraph("\n\n\n" + reportDialog.ReportText);
+                paragraph.SetHorizontalAlignment(iText.Layout.Properties.HorizontalAlignment.CENTER);
+                document.Add(paragraph);
+
+
+                if (pictureBox.Image != null)
+                {
+                    Bitmap bitmap = RenderImage();
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        bitmap.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                        byte[] imageBytes = ms.ToArray();
+                        ImageData data = ImageDataFactory.Create(imageBytes);
+
+                        try
+                        {
+                            iText.Kernel.Pdf.Xobject.PdfImageXObject pdfImage = new iText.Kernel.Pdf.Xobject.PdfImageXObject(data);
+                            document.Add(new iText.Layout.Element.Image(pdfImage));
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Error adding image to PDF: " + ex.Message);
+                        }
+                    }
+                }
+
+            }
+        }
+        #endregion
+
+        #region Image Rendering
+        private Bitmap RenderImage()
+        {
+            int imageWidth = this.pictureBox.Image.Width;
+            int imageHeight = this.pictureBox.Image.Height;
+
+            Bitmap imageBitMap = new Bitmap(pictureBox.Image);
+            Bitmap bitmap = new Bitmap(imageWidth, imageHeight);
+
+
+            using (Graphics g = Graphics.FromImage(bitmap))
+            {
+
+                if (applyFilter && singleColorMap[2] != Color.Transparent)
+                {
+
+
+                    for (int x = 0; x < imageWidth; x++)
+                    {
+                        for (int y = 0; y < imageHeight; y++)
+                        {
+                            Color currentColor = imageBitMap.GetPixel(x, y);
+                            Color mappedColor = MapColor(currentColor.GetBrightness(), 0.5f);
+                            Brush brush = new SolidBrush(mappedColor);
+                            g.FillRectangle(brush, x, y, 1, 1);
+                            brush.Dispose();
+                        }
+                    }
+                }
+                else
+                {
+                    g.DrawImage(imageBitMap, new Rectangle(0, 0, imageWidth, imageHeight));
+                }
+                float scaleX = (float)imageWidth / pictureBox.ClientSize.Width;
+                float scaleY = (float)imageHeight / pictureBox.ClientSize.Height;
+
+                for (int i = 0; i < selectedRegions.Count; i++)
+                {
+
+
+                    if (selectedRegions[i] is Rectangle)
+                    {
+                        using (Pen pen = new Pen(RectangleBorderColor, 2))
+                        {
+                            Rectangle rectangle = selectedRegions[i];
+                            g.DrawRectangle(pen, new Rectangle((int)(rectangle.X * scaleX), (int)(rectangle.Y * scaleY), (int)(rectangle.Width * scaleX), (int)(rectangle.Height * scaleY)));
+                        }
+                    }
+                    if (selectedRegions[i] is Ellipse)
+                    {
+                        using (Pen pen = new Pen(RectangleBorderColor, 2))
+                        {
+                            Ellipse ellipse = selectedRegions[i];
+                            g.DrawEllipse(pen, ellipse.X * scaleX, ellipse.Y * scaleY, ellipse.Width * scaleX, ellipse.Height * scaleY);
+                        }
+                    }
+                    if (selectedRegions[i] is Triangle)
+                    {
+                        using (Pen pen = new Pen(RectangleBorderColor, 2))
+                        {
+                            Triangle triangle = selectedRegions[i];
+                            Point A = new Point((int)(triangle.A.X * scaleX), (int)(triangle.A.Y * scaleY));
+                            Point B = new Point((int)(triangle.B.X * scaleX), (int)(triangle.B.Y * scaleY));
+                            Point C = new Point((int)(triangle.C.X * scaleX), (int)(triangle.C.Y * scaleY));
+                            g.DrawPolygon(pen, new Point[] { A, B, C });
+                        }
+                    }
+
+                    int pixelCount = 0;
+                    float averageBrightness = 0f;
+
+                    for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++)
+                    {
+                        for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++)
+                        {
+                            // Calculate the corresponding pixel position in the image
+
+                            Color currentColor = imageBitMap.GetPixel((int)(x * scaleX), (int)(y * scaleY));
+                            averageBrightness += currentColor.GetBrightness();
+                            pixelCount++;
+
+                        }
+                    }
+                    averageBrightness /= pixelCount;
+
+                    if (singleColorMap[2] != Color.Transparent || useMultiColorMaps)
+                    {
+                        // Map colors based on average brightness using interpolation
+
+                        int yStartScaled = (int)(selectedRegions[i].Y * scaleY);
+                        int xStartScaled = (int)(selectedRegions[i].X * scaleX);
+                        int yEndScaled = (int)((selectedRegions[i].Y + selectedRegions[i].Height) * scaleY);
+                        int xEndScaled = (int)((selectedRegions[i].X + selectedRegions[i].Width) * scaleX);
+
+                        for (int y = yStartScaled; y < yEndScaled; y++)
+                        {
+                            for (int x = xStartScaled; x < xEndScaled; x++)
+                            {
+                                Color currentColor = bitmap.GetPixel(x, y);
+                                Color mappedColor = MapColor(currentColor.GetBrightness(), averageBrightness);
+                                Brush brush = new SolidBrush(mappedColor);
+                                if (selectedRegions[i] is Rectangle)
+                                    g.FillRectangle(brush, x, y, 1, 1);
+                                else if (selectedRegions[i] is Ellipse)
+                                {
+                                    int originalX = (int)(x / scaleX);
+                                    int originalY = (int)(y / scaleY);
+                                    if (selectedRegions[i].WithinEllipse(originalX, originalY))
+                                    {
+                                        g.FillRectangle(brush, x, y, 1, 1);
+                                    }
+                                }
+                                else if (selectedRegions[i] is Triangle)
+                                {
+                                    int originalX = (int)(x / scaleX);
+                                    int originalY = (int)(y / scaleY);
+                                    if (selectedRegions[i].WithinTriangle(new Point(originalX, originalY)))
+                                    {
+                                        g.FillRectangle(brush, x, y, 1, 1);
+                                    }
+                                }
+                                brush.Dispose();
+
+                            }
+                        }
+
+                    }
+                }
+
+
+            }
+
+            return bitmap;
+        }
+        #endregion
+
+
+        private async void fileShareOptionDialog_OnFileChooseAsync(object? sender, FileShareOption.OnFileChooseArgs e)
+        {
+            if (e.index == 0)
+            {
+                if (image != null)
+                {
+                    try
+                    {
+                        var imagePath = SaveImage();
+
+
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("You need to add Image First");
+                }
+            }
+            if (e.index == 2)
+            {
+                if (audioStream != null)
+                {
+
+                }
+                else
+                {
+                    MessageBox.Show("You need to record something First");
+                }
+            }
+
         }
     }
 }
-
-//this.tabControl1.Appearance = TabAppearance.FlatButtons;
-//this.tabControl1.ItemSize = new Size(0, 1);
-//this.tabControl1.SizeMode = TabSizeMode.Fixed;
-//
-//this.listViewResults.DrawColumnHeader += new DrawListViewColumnHeaderEventHandler(this.listViewResults_DrawColumnHeader);
-//private void listViewResults_DrawColumnHeader(object sender,
-//                                    DrawListViewColumnHeaderEventArgs e) {
-//    e.Graphics.FillRectangle(Brushes.DarkSlateGray,e.Bounds);
-//    e.DrawText();
-//}
