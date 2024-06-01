@@ -43,6 +43,8 @@
             ExportPDFButton = new Button();
             panel1 = new Panel();
             CompressButton = new Button();
+            panel2 = new Panel();
+            ShareButton = new Button();
             AddImage = new Button();
             pictureBox = new PictureBox();
             PicturePanel = new Panel();
@@ -87,8 +89,6 @@
             btnSearch = new Button();
             txtQuery = new TextBox();
             txtDirectory = new TextBox();
-            panel2 = new Panel();
-            ShareButton = new Button();
             TopBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DrawerButton).BeginInit();
             Drawer.SuspendLayout();
@@ -98,6 +98,7 @@
             Saving.SuspendLayout();
             ExportPDF.SuspendLayout();
             panel1.SuspendLayout();
+            panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             PicturePanel.SuspendLayout();
             ControlsGroup.SuspendLayout();
@@ -118,7 +119,6 @@
             ComparePanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)comparePictureBox1).BeginInit();
             searchTabPage.SuspendLayout();
-            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // TopBar
@@ -357,6 +357,31 @@
             CompressButton.UseVisualStyleBackColor = false;
             CompressButton.Click += CompressButton_Click;
             // 
+            // panel2
+            // 
+            panel2.Controls.Add(ShareButton);
+            panel2.Location = new Point(3, 394);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(214, 59);
+            panel2.TabIndex = 9;
+            // 
+            // ShareButton
+            // 
+            ShareButton.BackColor = Color.FromArgb(23, 24, 29);
+            ShareButton.BackgroundImageLayout = ImageLayout.Zoom;
+            ShareButton.Cursor = Cursors.Hand;
+            ShareButton.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            ShareButton.ForeColor = Color.White;
+            ShareButton.Image = (Image)resources.GetObject("ShareButton.Image");
+            ShareButton.ImageAlign = ContentAlignment.MiddleLeft;
+            ShareButton.Location = new Point(-6, -7);
+            ShareButton.Name = "ShareButton";
+            ShareButton.Padding = new Padding(10, 0, 0, 0);
+            ShareButton.Size = new Size(242, 70);
+            ShareButton.TabIndex = 5;
+            ShareButton.Text = "Share";
+            ShareButton.UseVisualStyleBackColor = false;
+            // 
             // AddImage
             // 
             AddImage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -369,7 +394,7 @@
             AddImage.ForeColor = Color.White;
             AddImage.Image = Properties.Resources._2661440;
             AddImage.ImageAlign = ContentAlignment.MiddleLeft;
-            AddImage.Location = new Point(616, 3);
+            AddImage.Location = new Point(628, 5);
             AddImage.Name = "AddImage";
             AddImage.Padding = new Padding(10, 0, 0, 0);
             AddImage.Size = new Size(161, 42);
@@ -466,10 +491,10 @@
             ApplyFilterCheckBox.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
             ApplyFilterCheckBox.Font = new Font("Microsoft YaHei", 9F);
             ApplyFilterCheckBox.ForeColor = Color.White;
-            ApplyFilterCheckBox.Location = new Point(10, 215);
+            ApplyFilterCheckBox.Location = new Point(9, 215);
             ApplyFilterCheckBox.Name = "ApplyFilterCheckBox";
             ApplyFilterCheckBox.RightToLeft = RightToLeft.Yes;
-            ApplyFilterCheckBox.Size = new Size(156, 21);
+            ApplyFilterCheckBox.Size = new Size(157, 21);
             ApplyFilterCheckBox.TabIndex = 30;
             ApplyFilterCheckBox.Text = "Apply Filter";
             ApplyFilterCheckBox.TextAlign = ContentAlignment.MiddleRight;
@@ -482,10 +507,10 @@
             useMultiColorMapCheckBox.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
             useMultiColorMapCheckBox.Font = new Font("Microsoft YaHei", 9F);
             useMultiColorMapCheckBox.ForeColor = Color.White;
-            useMultiColorMapCheckBox.Location = new Point(10, 147);
+            useMultiColorMapCheckBox.Location = new Point(9, 147);
             useMultiColorMapCheckBox.Name = "useMultiColorMapCheckBox";
             useMultiColorMapCheckBox.RightToLeft = RightToLeft.Yes;
-            useMultiColorMapCheckBox.Size = new Size(156, 21);
+            useMultiColorMapCheckBox.Size = new Size(157, 21);
             useMultiColorMapCheckBox.TabIndex = 29;
             useMultiColorMapCheckBox.Text = "Use Multi-Color Map";
             useMultiColorMapCheckBox.TextAlign = ContentAlignment.MiddleRight;
@@ -522,7 +547,7 @@
             ColorMapTitle.AutoSize = true;
             ColorMapTitle.Font = new Font("Microsoft YaHei", 9F);
             ColorMapTitle.ForeColor = Color.White;
-            ColorMapTitle.Location = new Point(12, 247);
+            ColorMapTitle.Location = new Point(9, 247);
             ColorMapTitle.Name = "ColorMapTitle";
             ColorMapTitle.Size = new Size(105, 17);
             ColorMapTitle.TabIndex = 27;
@@ -537,7 +562,7 @@
             ColorMapComboBox.ForeColor = Color.FromArgb(23, 24, 29);
             ColorMapComboBox.FormattingEnabled = true;
             ColorMapComboBox.Items.AddRange(new object[] { "RGB", "CMY", "OPT", "OTHER" });
-            ColorMapComboBox.Location = new Point(129, 245);
+            ColorMapComboBox.Location = new Point(117, 244);
             ColorMapComboBox.Name = "ColorMapComboBox";
             ColorMapComboBox.Size = new Size(56, 25);
             ColorMapComboBox.TabIndex = 22;
@@ -548,7 +573,7 @@
             CMThreshold.Anchor = AnchorStyles.Top;
             CMThreshold.BackColor = Color.White;
             CMThreshold.Font = new Font("Microsoft YaHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CMThreshold.Location = new Point(129, 278);
+            CMThreshold.Location = new Point(117, 278);
             CMThreshold.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
             CMThreshold.Name = "CMThreshold";
             CMThreshold.Size = new Size(56, 23);
@@ -562,7 +587,7 @@
             ThresholdTitle.AutoSize = true;
             ThresholdTitle.Font = new Font("Microsoft YaHei", 9F);
             ThresholdTitle.ForeColor = Color.White;
-            ThresholdTitle.Location = new Point(12, 280);
+            ThresholdTitle.Location = new Point(9, 280);
             ThresholdTitle.Name = "ThresholdTitle";
             ThresholdTitle.Size = new Size(66, 17);
             ThresholdTitle.TabIndex = 26;
@@ -574,10 +599,10 @@
             InvertColorsButton.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
             InvertColorsButton.Font = new Font("Microsoft YaHei", 9F);
             InvertColorsButton.ForeColor = Color.White;
-            InvertColorsButton.Location = new Point(10, 181);
+            InvertColorsButton.Location = new Point(9, 181);
             InvertColorsButton.Name = "InvertColorsButton";
             InvertColorsButton.RightToLeft = RightToLeft.Yes;
-            InvertColorsButton.Size = new Size(156, 21);
+            InvertColorsButton.Size = new Size(157, 21);
             InvertColorsButton.TabIndex = 23;
             InvertColorsButton.Text = "Invert Colors";
             InvertColorsButton.TextAlign = ContentAlignment.MiddleRight;
@@ -623,7 +648,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft YaHei", 9F);
             label1.ForeColor = Color.White;
-            label1.Location = new Point(12, 77);
+            label1.Location = new Point(12, 76);
             label1.Name = "label1";
             label1.Size = new Size(44, 17);
             label1.TabIndex = 19;
@@ -953,32 +978,6 @@
             txtDirectory.Size = new Size(273, 23);
             txtDirectory.TabIndex = 0;
             // 
-            // panel2
-            // 
-            panel2.Controls.Add(ShareButton);
-            panel2.Location = new Point(3, 394);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(214, 59);
-            panel2.TabIndex = 9;
-            // 
-            // Share
-            // 
-            ShareButton.BackColor = Color.FromArgb(23, 24, 29);
-            ShareButton.BackgroundImageLayout = ImageLayout.Zoom;
-            ShareButton.Cursor = Cursors.Hand;
-            ShareButton.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            ShareButton.ForeColor = Color.White;
-            ShareButton.Image = (Image)resources.GetObject("Share.Image");
-            ShareButton.ImageAlign = ContentAlignment.MiddleLeft;
-            ShareButton.Location = new Point(-6, -7);
-            ShareButton.Name = "Share";
-            ShareButton.Padding = new Padding(10, 0, 0, 0);
-            ShareButton.Size = new Size(242, 70);
-            ShareButton.TabIndex = 5;
-            ShareButton.Text = "Share";
-            ShareButton.UseVisualStyleBackColor = false;
-            ShareButton.Click += Share_Click;
-            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1006,6 +1005,7 @@
             Saving.ResumeLayout(false);
             ExportPDF.ResumeLayout(false);
             panel1.ResumeLayout(false);
+            panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             PicturePanel.ResumeLayout(false);
             ControlsGroup.ResumeLayout(false);
@@ -1029,7 +1029,6 @@
             ((System.ComponentModel.ISupportInitialize)comparePictureBox1).EndInit();
             searchTabPage.ResumeLayout(false);
             searchTabPage.PerformLayout();
-            panel2.ResumeLayout(false);
             ResumeLayout(false);
         }
 

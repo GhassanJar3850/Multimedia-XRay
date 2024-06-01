@@ -1334,7 +1334,6 @@ namespace XRayProject
                 if (applyFilter && singleColorMap[2] != Color.Transparent)
                 {
 
-
                     for (int x = 0; x < imageWidth; x++)
                     {
                         for (int y = 0; y < imageHeight; y++)
