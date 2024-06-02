@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("XRayProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8be3772fd0813b56c28e173bec51fe6629de821c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+104dcf0d5e07e2953272705424ebfa5fd36b1c53")]
 [assembly: System.Reflection.AssemblyProductAttribute("XRayProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("XRayProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

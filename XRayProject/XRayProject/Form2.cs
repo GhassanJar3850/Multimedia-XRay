@@ -17,6 +17,12 @@ using SharpCompress.Archives;
 using SharpCompress.Archives.Zip;
 using SharpCompress.Common;
 using SharpCompress.Writers;
+using System.Runtime.InteropServices;
+using AForge.Imaging.Filters;
+using AForge.Imaging;
+using XRayProject.Shapes;
+using Timer = System.Timers.Timer;
+using static iText.Layout.Borders.Border;
 
 namespace XRayProject
 {
@@ -42,7 +48,11 @@ namespace XRayProject
         {
             Rectangle,
             Ellipse,
-            Triangle
+            Triangle,
+            Curve1,
+            Curve2,
+            Curve3,
+            Curve4
         }
         private Shape currentShape = Shape.Rectangle;
         private TextOnImageDialog textOnImageDialog = new TextOnImageDialog();
@@ -65,6 +75,12 @@ namespace XRayProject
         private MemoryStream audioStream;
         private bool isRecording = false;
         private bool isPlaying = false;
+        private bool useMultiColorMaps = false;
+        private bool applyFilter = false;
+        private bool applyFFT = false;
+        private string? savedImagePath;
+        private string? savedCompressedFilePath;
+        private string? savedAudioFilePath;
 
         #endregion
 
@@ -75,6 +91,16 @@ namespace XRayProject
             {
                 makeSymetric = true;
 
+            }
+            if (e.Control && e.KeyCode == Keys.Z)
+            {
+                Undo();
+                e.Handled = true;
+            }
+            else if (e.Control && e.KeyCode == Keys.Y)
+            {
+                Redo();
+                e.Handled = true;
             }
 
         }
@@ -87,8 +113,8 @@ namespace XRayProject
             }
         }
 
-        private bool useMultiColorMaps = false;
-        private bool applyFilter = false;
+
+
         #endregion
 
         #region Color Maps
@@ -109,7 +135,7 @@ namespace XRayProject
             InitializeComponent();
             InitializeImageList();
             InitializeListView();
-            fileShareOptionDialog.OnFileChoose += fileShareOptionDialog_OnFileChooseAsync;
+            fileShareOptionDialog.OnFileChoose += FileShareOptionDialog_OnFileChooseAsync;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.AllowDrop = true;
             this.DragEnter += new DragEventHandler(pictureBox_DragEnter!);
@@ -119,8 +145,8 @@ namespace XRayProject
             CMThreshold.Value = 25;
             singleColorMap[2] = Color.Transparent;
             PickColorButton.BackColor = Color.Transparent;
-        }
 
+        }
 
 
         private void Form2_Load(object sender, EventArgs e)
@@ -317,8 +343,8 @@ namespace XRayProject
         {
             try
             {
-                string imagePath = SaveImage();
-                Process.Start(new ProcessStartInfo(imagePath) { UseShellExecute = true });
+                savedImagePath = SaveImage();
+                Process.Start(new ProcessStartInfo(savedImagePath) { UseShellExecute = true });
             }
             catch (Exception ex)
             {
@@ -340,9 +366,10 @@ namespace XRayProject
                 if (result == DialogResult.OK)
                 {
                     bitmap.Save(saveFileDialog.FileName);
-
+                    return saveFileDialog.FileName;
                 }
-                return saveFileDialog.FileName;
+                throw new Exception("Operation Canceled by user");
+
             }
             else
             {
@@ -378,6 +405,11 @@ namespace XRayProject
         }
         private void UndoButton_Click(object sender, EventArgs e)
         {
+            Undo();
+        }
+
+        private void Undo()
+        {
             if (selectedRegions.Count != 0)
             {
                 deletedSelectedRegions.Add(selectedRegions[selectedRegions.Count - 1]);
@@ -386,7 +418,13 @@ namespace XRayProject
                 pictureBox.Invalidate();
             }
         }
+
         private void RedoButton_Click(object sender, EventArgs e)
+        {
+            Redo();
+        }
+
+        private void Redo()
         {
             if (deletedSelectedRegions.Count != 0)
             {
@@ -396,6 +434,7 @@ namespace XRayProject
                 pictureBox.Invalidate();
             }
         }
+
         private async void AddNoteButton_Click(object sender, EventArgs e)
         {
             await Task.Run(() => textOnImageDialog.ShowDialog());
@@ -455,7 +494,22 @@ namespace XRayProject
             else if (currentShape == Shape.Triangle)
             {
                 selectedRegions.Add(new Triangle());
-
+            }
+            else if (currentShape == Shape.Curve1)
+            {
+                selectedRegions.Add(new Curve(XRayProject.Properties.Resources.curve1));
+            }
+            else if (currentShape == Shape.Curve2)
+            {
+                selectedRegions.Add(new Curve(XRayProject.Properties.Resources.curve2));
+            }
+            else if (currentShape == Shape.Curve3)
+            {
+                selectedRegions.Add(new Curve(XRayProject.Properties.Resources.curve3));
+            }
+            else if (currentShape == Shape.Curve4)
+            {
+                selectedRegions.Add(new Curve(XRayProject.Properties.Resources.curve4));
             }
         }
 
@@ -516,6 +570,24 @@ namespace XRayProject
                     }
                     pictureBox.Invalidate();
                 }
+                else if (currentShape == Shape.Curve1 || currentShape == Shape.Curve2 || currentShape == Shape.Curve3 || currentShape == Shape.Curve4)
+                {
+                    if (makeSymetric)
+                    {
+                        int side = (int)MathF.Min(width, height);
+                        selectedRegions[currentShapeIndex].Height = side;
+                        selectedRegions[currentShapeIndex].Width = side;
+                        selectedRegions[currentShapeIndex].Location = new Point(x, y);
+                    }
+                    else
+                    {
+
+                        selectedRegions[currentShapeIndex].Height = height;
+                        selectedRegions[currentShapeIndex].Width = width;
+                        selectedRegions[currentShapeIndex].Location = new Point(x, y);
+                    }
+                    pictureBox.Invalidate();
+                }
 
             }
         }
@@ -525,6 +597,8 @@ namespace XRayProject
             ChangeRedoUndoButtonColorsBasedOnState();
             if (pictureBox.Image != null)
             {
+
+
                 if (applyFilter && singleColorMap[2] != Color.Transparent)
                 {
                     Bitmap bitmap = (Bitmap)pictureBox.Image;
@@ -573,6 +647,10 @@ namespace XRayProject
                         using (Pen pen = new Pen(RectangleBorderColor, 2))
                             e.Graphics.DrawPolygon(pen, new Point[] { selectedRegions[i].A, selectedRegions[i].B, selectedRegions[i].C });
                     }
+                    if (selectedRegions[i] is Curve)
+                    {
+                        e.Graphics.DrawImage(selectedRegions[i].CruveImage, selectedRegions[i].X, selectedRegions[i].Y, selectedRegions[i].Width, selectedRegions[i].Height);
+                    }
                     Bitmap bitmap = (Bitmap)pictureBox.Image;
 
                     // Calculate the scaling factors
@@ -582,22 +660,22 @@ namespace XRayProject
                     // Calculate the average brightness of the selected area
                     int pixelCount = 0;
                     float averageBrightness = 0f;
-
-                    for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++)
-                    {
-                        for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++)
+                    if (selectedRegions[i] is not Curve)
+                        for (int y = selectedRegions[i].Y; y < selectedRegions[i].Y + selectedRegions[i].Height; y++)
                         {
-                            // Calculate the corresponding pixel position in the image
-                            int imageX = (int)(x * scaleX);
-                            int imageY = (int)(y * scaleY);
-                            if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height)
+                            for (int x = selectedRegions[i].X; x < selectedRegions[i].X + selectedRegions[i].Width; x++)
                             {
-                                Color currentColor = bitmap.GetPixel(imageX, imageY);
-                                averageBrightness += currentColor.GetBrightness();
-                                pixelCount++;
+                                // Calculate the corresponding pixel position in the image
+                                int imageX = (int)(x * scaleX);
+                                int imageY = (int)(y * scaleY);
+                                if (imageX >= 0 && imageX < bitmap.Width && imageY >= 0 && imageY < bitmap.Height)
+                                {
+                                    Color currentColor = bitmap.GetPixel(imageX, imageY);
+                                    averageBrightness += currentColor.GetBrightness();
+                                    pixelCount++;
+                                }
                             }
                         }
-                    }
                     averageBrightness /= pixelCount;
 
 
@@ -1094,7 +1172,17 @@ namespace XRayProject
 
         private void UnCrop_Click(object sender, EventArgs e)
         {
-            pictureBox.Image = image;
+            ColorMapComboBox.SelectedIndex = 0;
+            ShapeComboBox.SelectedIndex = 0;
+            CMThreshold.Value = 25;
+            singleColorMap[2] = Color.Transparent;
+            PickColorButton.BackColor = Color.Transparent;
+            useMultiColorMapCheckBox.Checked = false;
+            InvertColorsButton.Checked = false;
+            ApplyFilterCheckBox.Checked = false;
+            FFT_ComboBox.SelectedIndex = -1;
+            if (image != null)
+                pictureBox.Image = image;
             pictureBox.Invalidate();
         }
 
@@ -1222,6 +1310,11 @@ namespace XRayProject
         #region Copmress Files
         private void CompressButton_Click(object sender, EventArgs e)
         {
+            if (!(pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.Text != null) && reportDialog.ReportText != null))
+            {
+                MessageBox.Show("You must add an Xray Image and select infected regions and write a medical report before exporting to PDF.");
+                return;
+            }
             SaveFileDialog saveFileDialog = new SaveFileDialog();
             saveFileDialog.Filter = "ZIP files (*.zip)|*.zip";
             saveFileDialog.DefaultExt = "zip";
@@ -1230,18 +1323,17 @@ namespace XRayProject
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
                 CompressFiles(saveFileDialog.FileName);
+                savedCompressedFilePath = saveFileDialog.FileName;
+                Process.Start(new ProcessStartInfo(savedCompressedFilePath) { UseShellExecute = true });
+
             }
         }
 
-        private void CompressFiles(string filePath)
+        private bool CompressFiles(string filePath)
         {
             var archiveStream = new MemoryStream();
             var archive = ZipArchive.Create();
-            if (!(pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.Text != null) && reportDialog.ReportText != null))
-            {
-                MessageBox.Show("You must add an Xray Image and select infected regions and write a medical report before exporting to PDF.");
-                return;
-            }
+
 
             Bitmap bitmap = RenderImage();
 
@@ -1273,8 +1365,7 @@ namespace XRayProject
 
 
             File.WriteAllBytes(filePath, archiveStream.ToArray());
-            Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
-
+            return true;
         }
 
         #endregion
@@ -1288,9 +1379,7 @@ namespace XRayProject
                 iText.Kernel.Colors.Color backgroundColor = new DeviceRgb(47, 79, 79);
                 document.SetBackgroundColor(backgroundColor);
 
-                Paragraph paragraph = new Paragraph("\n\n\n" + reportDialog.ReportText);
-                paragraph.SetHorizontalAlignment(iText.Layout.Properties.HorizontalAlignment.CENTER);
-                document.Add(paragraph);
+               
 
 
                 if (pictureBox.Image != null)
@@ -1313,6 +1402,9 @@ namespace XRayProject
                         }
                     }
                 }
+                Paragraph paragraph = new Paragraph("\n\n\n" + reportDialog.ReportText);
+                paragraph.SetHorizontalAlignment(iText.Layout.Properties.HorizontalAlignment.CENTER);
+                document.Add(paragraph);
 
             }
         }
@@ -1326,6 +1418,7 @@ namespace XRayProject
 
             Bitmap imageBitMap = new Bitmap(pictureBox.Image);
             Bitmap bitmap = new Bitmap(imageWidth, imageHeight);
+
 
 
             using (Graphics g = Graphics.FromImage(bitmap))
@@ -1453,8 +1546,20 @@ namespace XRayProject
         }
         #endregion
 
+        #region Share
+        [DllImport("user32.dll")]
+        private static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
 
-        private async void fileShareOptionDialog_OnFileChooseAsync(object? sender, FileShareOption.OnFileChooseArgs e)
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        private const int SW_RESTORE = 9;
+
+        private void FileShareOptionDialog_OnFileChooseAsync(object? sender, FileShareOption.OnFileChooseArgs e)
         {
             if (e.index == 0)
             {
@@ -1462,9 +1567,12 @@ namespace XRayProject
                 {
                     try
                     {
-                        var imagePath = SaveImage();
 
+                        if (savedImagePath == null)
+                            savedImagePath = SaveImage();
+                        MessageBox.Show("press on share button to share");
 
+                        OpenShareDialog(savedImagePath, 14);
                     }
                     catch (Exception ex)
                     {
@@ -1476,10 +1584,68 @@ namespace XRayProject
                     MessageBox.Show("You need to add Image First");
                 }
             }
+            if (e.index == 1)
+            {
+                if (savedCompressedFilePath == null)
+                {
+                    if (!(pictureBox.Image != null && (selectedRegions.Count != 0 || textOnImageDialog.Text != null) && reportDialog.ReportText != null))
+                    {
+                        MessageBox.Show("You must add an Xray Image and select infected regions and write a medical report before exporting to PDF.");
+                        return;
+                    }
+                    SaveFileDialog saveFileDialog = new SaveFileDialog();
+                    saveFileDialog.Filter = "ZIP files (*.zip)|*.zip";
+                    saveFileDialog.DefaultExt = "zip";
+                    saveFileDialog.AddExtension = true;
+                    saveFileDialog.Title = "Save Compressed Files";
+                    if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        if (CompressFiles(saveFileDialog.FileName))
+                        {
+                            savedCompressedFilePath = saveFileDialog.FileName;
+                        }
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+                MessageBox.Show("press on share button to share");
+
+                OpenShareDialog(savedCompressedFilePath, 15);
+            }
             if (e.index == 2)
             {
                 if (audioStream != null)
                 {
+
+                    audioStream.Position = 0;
+                    if (savedAudioFilePath == null)
+                    {
+                        SaveFileDialog saveFileDialog = new SaveFileDialog();
+                        saveFileDialog.Filter = "WAV files (*.wav)|*.wav";
+                        saveFileDialog.DefaultExt = "wav";
+                        saveFileDialog.AddExtension = true;
+                        saveFileDialog.Title = "Save Compressed Files";
+
+                        if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                        {
+                            savedAudioFilePath = saveFileDialog.FileName;
+                            using (FileStream fileStream = new FileStream(saveFileDialog.FileName, FileMode.Create, FileAccess.Write))
+                            {
+                                audioStream.WriteTo(fileStream);
+                            }
+                        }
+                        else
+                        {
+                            return;
+                        }
+                    }
+                    MessageBox.Show("press on share button to share");
+                    OpenShareDialog(savedAudioFilePath, 13);
+
+                    //archive.AddEntry("voice.wav", audioStream, true);
+                    //archive.SaveTo(archiveStream, new WriterOptions(CompressionType.Deflate));
 
                 }
                 else
@@ -1489,5 +1655,203 @@ namespace XRayProject
             }
 
         }
+
+        private static void OpenShareDialog(string path, int numberOfKeys)
+        {
+            Process.Start("explorer.exe", $"/select,\"{path}\"");
+
+            System.Threading.Thread.Sleep(1000);
+
+            // Find the handle of the Explorer window
+            IntPtr hWnd = FindWindow("CabinetWClass", null);
+            if (hWnd != IntPtr.Zero)
+            {
+                // Restore and bring the Explorer window to the foreground
+                ShowWindow(hWnd, SW_RESTORE);
+                SetForegroundWindow(hWnd);
+            }
+
+            System.Threading.Thread.Sleep(500);
+            SendKeys.SendWait("+{F10}"); // Simulates Shift + F10 (right-click)
+
+        }
+
+        private void ShareButton_Click(object sender, EventArgs e)
+        {
+            fileShareOptionDialog.Show();
+        }
+        #endregion
+
+        #region Forrier 
+
+        private void FFT_ComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (image == null) return;
+            if (FFT_ComboBox.SelectedIndex == 0)
+            {
+                ApplyHighPassFilterAndSharpen(new Bitmap(pictureBox.Image));
+            }
+            else
+            {
+                ApplyLowPassFilterAndSharpen(new Bitmap(pictureBox.Image));
+            }
+        }
+
+
+        private void ApplyLowPassFilterAndSharpen(Bitmap inputImage)
+        {
+            // Convert the input image to grayscale
+            Grayscale filter = new Grayscale(0.2125, 0.7154, 0.0721);
+            Bitmap grayscaleImage = filter.Apply(inputImage);
+
+            // Resize to the next power of two dimensions for FFT optimization
+            int width = NextPowerOfTwo(grayscaleImage.Width);
+            int height = NextPowerOfTwo(grayscaleImage.Height);
+            ResizeBilinear resizeFilter = new ResizeBilinear(width, height);
+            Bitmap resizedImage = resizeFilter.Apply(grayscaleImage);
+
+            // Apply FFT to the resized grayscale image
+            ComplexImage complexImage = ComplexImage.FromBitmap(resizedImage);
+            complexImage.ForwardFourierTransform();
+
+            // Create a low-pass filter mask
+            int radius = 10; // Set the radius for your low-pass filter
+            int cx = width / 2;
+            int cy = height / 2;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > radius * radius)
+                    {
+                        complexImage.Data[y, x].Re = 0;
+                        complexImage.Data[y, x].Im = 0;
+                    }
+                }
+            }
+
+            // Apply the inverse FFT to convert back to the spatial domain
+            complexImage.BackwardFourierTransform();
+
+            // Get the low-pass filtered image
+            Bitmap lowPassImage = complexImage.ToBitmap();
+
+            // Resize the low-pass filtered image back to the original dimensions
+            ResizeBilinear resizeFilterOriginal = new ResizeBilinear(inputImage.Width, inputImage.Height);
+            Bitmap lowPassResizedImage = resizeFilterOriginal.Apply(lowPassImage);
+
+            // (Optional) Combine the low-pass filtered image with the original image for a smoothing effect
+            // Here we use a weighted average to blend the low-pass image with the original
+            Bitmap finalImage = CombineWithOriginal(inputImage, lowPassResizedImage, 0.5);
+
+            // Display the low-pass filtered image in a picture box
+            pictureBox.Image = finalImage;
+        }
+        private void ApplyHighPassFilterAndSharpen(Bitmap inputImage)
+        {
+            // Convert the input image to grayscale
+            Grayscale filter = new Grayscale(0.2125, 0.7154, 0.0721);
+            Bitmap grayscaleImage = filter.Apply(inputImage);
+
+            // Resize to the next power of two dimensions for FFT optimization
+            int width = NextPowerOfTwo(grayscaleImage.Width);
+            int height = NextPowerOfTwo(grayscaleImage.Height);
+            ResizeBilinear resizeFilter = new ResizeBilinear(width, height);
+            Bitmap resizedImage = resizeFilter.Apply(grayscaleImage);
+
+            // Apply FFT to the resized grayscale image
+            ComplexImage complexImage = ComplexImage.FromBitmap(resizedImage);
+            complexImage.ForwardFourierTransform();
+
+            // Create a high-pass filter mask
+            int radius = 10; // Set the radius for your high-pass filter
+            int cx = width / 2;
+            int cy = height / 2;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= radius * radius)
+                    {
+                        complexImage.Data[y, x].Re = 0;
+                        complexImage.Data[y, x].Im = 0;
+                    }
+                }
+            }
+
+            // Apply the inverse FFT to convert back to the spatial domain
+            complexImage.BackwardFourierTransform();
+
+            // Get the high-pass filtered image
+            Bitmap highPassImage = complexImage.ToBitmap();
+
+            // Resize the high-pass filtered image back to the original dimensions
+            ResizeBilinear resizeFilterOriginal = new ResizeBilinear(inputImage.Width, inputImage.Height);
+            Bitmap highPassResizedImage = resizeFilterOriginal.Apply(highPassImage);
+
+            // Combine the high-pass filtered image with the original image
+            Bitmap finalImage = CombineWithOriginal(inputImage, highPassResizedImage);
+
+            // Display the high-pass filtered image in a picture box
+            pictureBox.Image = finalImage;
+        }
+
+        private int NextPowerOfTwo(int n)
+        {
+            int power = 1;
+            while (power < n)
+            {
+                power *= 2;
+            }
+            return power;
+        }
+
+        private Bitmap CombineWithOriginal(Bitmap original, Bitmap lowPass, double alpha)
+        {
+            Bitmap result = new Bitmap(original.Width, original.Height);
+            for (int y = 0; y < original.Height; y++)
+            {
+                for (int x = 0; x < original.Width; x++)
+                {
+                    Color originalColor = original.GetPixel(x, y);
+                    Color lowPassColor = lowPass.GetPixel(x, y);
+
+                    int r = Clip((int)(alpha * originalColor.R + (1 - alpha) * lowPassColor.R));
+                    int g = Clip((int)(alpha * originalColor.G + (1 - alpha) * lowPassColor.G));
+                    int b = Clip((int)(alpha * originalColor.B + (1 - alpha) * lowPassColor.B));
+
+                    result.SetPixel(x, y, Color.FromArgb(r, g, b));
+                }
+            }
+            return result;
+        }
+        private Bitmap CombineWithOriginal(Bitmap original, Bitmap highPass)
+        {
+            Bitmap result = new Bitmap(original.Width, original.Height);
+            for (int y = 0; y < original.Height; y++)
+            {
+                for (int x = 0; x < original.Width; x++)
+                {
+                    Color originalColor = original.GetPixel(x, y);
+                    Color highPassColor = highPass.GetPixel(x, y);
+
+                    int r = Clip(originalColor.R + highPassColor.R);
+                    int g = Clip(originalColor.G + highPassColor.G);
+                    int b = Clip(originalColor.B + highPassColor.B);
+
+                    result.SetPixel(x, y, Color.FromArgb(r, g, b));
+                }
+            }
+            return result;
+        }
+
+        private int Clip(int value)
+        {
+            return Math.Max(0, Math.Min(255, value));
+        }
+        #endregion
+
+
+
     }
 }

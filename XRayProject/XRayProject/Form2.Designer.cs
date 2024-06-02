@@ -50,6 +50,8 @@
             PicturePanel = new Panel();
             CropButton = new Button();
             ControlsGroup = new GroupBox();
+            FFT_ComboBox = new ComboBox();
+            label3 = new Label();
             ApplyFilterCheckBox = new CheckBox();
             useMultiColorMapCheckBox = new CheckBox();
             label2 = new Label();
@@ -372,7 +374,7 @@
             ShareButton.Cursor = Cursors.Hand;
             ShareButton.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             ShareButton.ForeColor = Color.White;
-            ShareButton.Image = (Image)resources.GetObject("ShareButton.Image");
+            ShareButton.Image = Properties.Resources.share;
             ShareButton.ImageAlign = ContentAlignment.MiddleLeft;
             ShareButton.Location = new Point(-6, -7);
             ShareButton.Name = "ShareButton";
@@ -381,6 +383,7 @@
             ShareButton.TabIndex = 5;
             ShareButton.Text = "Share";
             ShareButton.UseVisualStyleBackColor = false;
+            ShareButton.Click += ShareButton_Click;
             // 
             // AddImage
             // 
@@ -444,7 +447,7 @@
             CropButton.ForeColor = Color.White;
             CropButton.Image = (Image)resources.GetObject("CropButton.Image");
             CropButton.ImageAlign = ContentAlignment.MiddleLeft;
-            CropButton.Location = new Point(12, 312);
+            CropButton.Location = new Point(12, 350);
             CropButton.Name = "CropButton";
             CropButton.Padding = new Padding(10, 0, 0, 0);
             CropButton.Size = new Size(157, 42);
@@ -456,6 +459,8 @@
             // ControlsGroup
             // 
             ControlsGroup.Anchor = AnchorStyles.Right;
+            ControlsGroup.Controls.Add(FFT_ComboBox);
+            ControlsGroup.Controls.Add(label3);
             ControlsGroup.Controls.Add(ApplyFilterCheckBox);
             ControlsGroup.Controls.Add(useMultiColorMapCheckBox);
             ControlsGroup.Controls.Add(label2);
@@ -484,6 +489,33 @@
             ControlsGroup.TabIndex = 7;
             ControlsGroup.TabStop = false;
             ControlsGroup.Text = "Options";
+            // 
+            // FFT_ComboBox
+            // 
+            FFT_ComboBox.AllowDrop = true;
+            FFT_ComboBox.Anchor = AnchorStyles.Top;
+            FFT_ComboBox.BackColor = SystemColors.ButtonFace;
+            FFT_ComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            FFT_ComboBox.ForeColor = Color.FromArgb(23, 24, 29);
+            FFT_ComboBox.FormattingEnabled = true;
+            FFT_ComboBox.Items.AddRange(new object[] { "HPass", "LPass" });
+            FFT_ComboBox.Location = new Point(106, 247);
+            FFT_ComboBox.Name = "FFT_ComboBox";
+            FFT_ComboBox.Size = new Size(67, 25);
+            FFT_ComboBox.TabIndex = 33;
+            FFT_ComboBox.SelectedIndexChanged += FFT_ComboBox_SelectedIndexChanged;
+            // 
+            // label3
+            // 
+            label3.Anchor = AnchorStyles.Top;
+            label3.AutoSize = true;
+            label3.Font = new Font("Microsoft YaHei", 9F);
+            label3.ForeColor = Color.White;
+            label3.Location = new Point(9, 250);
+            label3.Name = "label3";
+            label3.Size = new Size(64, 17);
+            label3.TabIndex = 32;
+            label3.Text = "Apply FFT";
             // 
             // ApplyFilterCheckBox
             // 
@@ -547,7 +579,7 @@
             ColorMapTitle.AutoSize = true;
             ColorMapTitle.Font = new Font("Microsoft YaHei", 9F);
             ColorMapTitle.ForeColor = Color.White;
-            ColorMapTitle.Location = new Point(9, 247);
+            ColorMapTitle.Location = new Point(9, 285);
             ColorMapTitle.Name = "ColorMapTitle";
             ColorMapTitle.Size = new Size(105, 17);
             ColorMapTitle.TabIndex = 27;
@@ -562,7 +594,7 @@
             ColorMapComboBox.ForeColor = Color.FromArgb(23, 24, 29);
             ColorMapComboBox.FormattingEnabled = true;
             ColorMapComboBox.Items.AddRange(new object[] { "RGB", "CMY", "OPT", "OTHER" });
-            ColorMapComboBox.Location = new Point(117, 244);
+            ColorMapComboBox.Location = new Point(117, 282);
             ColorMapComboBox.Name = "ColorMapComboBox";
             ColorMapComboBox.Size = new Size(56, 25);
             ColorMapComboBox.TabIndex = 22;
@@ -573,7 +605,7 @@
             CMThreshold.Anchor = AnchorStyles.Top;
             CMThreshold.BackColor = Color.White;
             CMThreshold.Font = new Font("Microsoft YaHei", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CMThreshold.Location = new Point(117, 278);
+            CMThreshold.Location = new Point(117, 316);
             CMThreshold.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
             CMThreshold.Name = "CMThreshold";
             CMThreshold.Size = new Size(56, 23);
@@ -587,7 +619,7 @@
             ThresholdTitle.AutoSize = true;
             ThresholdTitle.Font = new Font("Microsoft YaHei", 9F);
             ThresholdTitle.ForeColor = Color.White;
-            ThresholdTitle.Location = new Point(9, 280);
+            ThresholdTitle.Location = new Point(9, 318);
             ThresholdTitle.Name = "ThresholdTitle";
             ThresholdTitle.Size = new Size(66, 17);
             ThresholdTitle.TabIndex = 26;
@@ -631,14 +663,13 @@
             UnCrop.FlatStyle = FlatStyle.Flat;
             UnCrop.Font = new Font("Microsoft YaHei", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             UnCrop.ForeColor = Color.White;
-            UnCrop.Image = (Image)resources.GetObject("UnCrop.Image");
             UnCrop.ImageAlign = ContentAlignment.MiddleLeft;
-            UnCrop.Location = new Point(12, 358);
+            UnCrop.Location = new Point(12, 396);
             UnCrop.Name = "UnCrop";
             UnCrop.Padding = new Padding(10, 0, 0, 0);
             UnCrop.Size = new Size(157, 42);
             UnCrop.TabIndex = 20;
-            UnCrop.Text = "UnCrop";
+            UnCrop.Text = "Reset";
             UnCrop.UseVisualStyleBackColor = true;
             UnCrop.Click += UnCrop_Click;
             // 
@@ -662,7 +693,7 @@
             ShapeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             ShapeComboBox.ForeColor = Color.FromArgb(23, 24, 29);
             ShapeComboBox.FormattingEnabled = true;
-            ShapeComboBox.Items.AddRange(new object[] { "Rectangle", "Ellipse", "Triangle" });
+            ShapeComboBox.Items.AddRange(new object[] { "Rectangle", "Ellipse", "Triangle", "Curve1", "Curve2", "Curve3", "Curve4" });
             ShapeComboBox.Location = new Point(92, 73);
             ShapeComboBox.Name = "ShapeComboBox";
             ShapeComboBox.Size = new Size(81, 25);
@@ -672,7 +703,7 @@
             // MedicalState
             // 
             MedicalState.AutoSize = true;
-            MedicalState.Location = new Point(12, 415);
+            MedicalState.Location = new Point(12, 453);
             MedicalState.Name = "MedicalState";
             MedicalState.Size = new Size(94, 17);
             MedicalState.TabIndex = 9;
@@ -1097,5 +1128,7 @@
         private CheckBox InvertColorsButton;
         private Panel panel2;
         private Button ShareButton;
+        private ComboBox FFT_ComboBox;
+        private Label label3;
     }
 }

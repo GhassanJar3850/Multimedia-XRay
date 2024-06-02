@@ -131,19 +131,6 @@
         5l2M/NgLYAAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="ShareButton.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAFwSURBVFhH7ZU9
-        TgMxFIS3J0pQIkGHBMoV6KgQFUUqlJ4iILgAbUo4AT2cKBRUJOEMXMDM+EfxWrZjsvsSioz0afVmV36r
-        t5519W+klDoEd+BJGPbo2bZGMNh8AbalOVi9BIp7bSs1A88ZPkBOZ3a9d1NmNdHNKRRT4+nrBYiNjr57
-        Lqc3u+bQlElNdXOKhfH0NdUkd8/pLxNIvsAViI2f/roXoDaaAHcmxW8cG79DbA8wBdyZbahkAl+gloIO
-        OAYTEBt/KX273jjwfdjjCHR0cwrFI1iCB2tFhfvXIPZpfEb22UHgO17BN1j1QuFvwiYxbCUFqSa5e74a
-        /weaxHDjCbQVQ6p0AiIxHNr11k1ALIZkbNfsB75DNIbuPzAKfB/RGFL703B/Gu70NCxB/DQ8tc+eB75D
-        PIac5A241FVaIjH8AQeA++mERkYiMeRoOYFP0KWRkUgMqVvQAy+6SksshiWqx5CiAbYVw3rz3amqfgH3
-        5l2M/NgLYAAAAABJRU5ErkJggg==
-</value>
-  </data>
   <data name="pictureBox.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAtAAAALQCAYAAAC5V0ecAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -981,20 +968,6 @@
         X2kA+pdQCSxBSaK0sNhFAxbzI/OMDpITfw5R1NYGov+AmrY0MDUwNTA1MDXwnw1w2+bZwcMo3N6jwFRy
         4vdAqI4m4s0BU5wNHix8H0rMHv2DriWmpDar2yghl1i/VGzM6j5Koonu4RtCzB7p3zVkwmT1eCZMAcYS
         S/h4JkyBTDnUzkuX8VvIlHV2PvJqx6BbS1u2LfxtZNkZJsGbu1S4H8AAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="UnCrop.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAGsSURBVFhHzZfN
-        TsJAFIVL5AlgT1DDghgMW1y4l/fyBXgRH8u/hQnRmLgZv9PeiVRbOlNmwC85ob1zp+fSGeht8W9xzt1I
-        dnpcMB6hL9PIwscD0ynyTC18EFxngu7QwELtyBR5Di6Aa1yh5/Jqzq0tXIeBMbow3SKPjn08RvoSQzRH
-        T0i8oIlZ/kBwhbTeqflE79Whe0XXZlmHgVwFeFTI0uyaISH1ElyiByRUwNCsuiE5ySZkrgrx/F37Nkju
-        VQC52nAbNLPzfl9EydWckqCJ5C2QdrnYWOw4BZCza67PucXzF8C4bvtjmVmZL2wofwGMtZoLzvMVQHyv
-        uSCWpwBineaCePoCOA8yF4ylLYDjYHPBeLoC+JS5TEWnuSAnaQH6hxNB5oK8pAXMkIoo/2RC0FzkiSpA
-        7ZPn3MLRMLd3AepkPsppzt0jPVp/P25D1PZYH5tVMyRow72hXKj5WZldHQbUQPoebov8nUhJcwEEtfa+
-        e1UPt0RnSGu5e2tDFbcEDKyR0E+tuYGMgGvEbUKSBkgvD+Ht0x5kijzhv4JUYHraVzyB8elecrspim9t
-        d9Tcv+wUGwAAAABJRU5ErkJggg==
 </value>
   </data>
   <metadata name="drawerAnimationTimer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">

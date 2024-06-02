@@ -100,3 +100,6 @@ C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.
 C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\ZstdSharp.dll
 C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\obj\Debug\net6.0-windows\XRayProject.FileShareOption.resources
 C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\Xamarin.Essentials.dll
+C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\AForge.dll
+C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\AForge.Imaging.dll
+C:\Users\Kosai\Documents\multimedia-xray\XRayProject\XRayProject\bin\Debug\net6.0-windows\AForge.Math.dll
